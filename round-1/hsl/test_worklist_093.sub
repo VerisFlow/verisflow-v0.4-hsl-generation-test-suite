@@ -1,0 +1,41 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function PopulateDummyArrays( variable & o_arrFixedHeight[], variable & o_arrMixVolume[], variable i_numElements ) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // _ExitLibrary() calls should NOT be placed here.
+}
+
+/**
+ * @brief Populates dummy arrays with zeros for fixed height and mix volume parameters.
+ * @param o_arrFixedHeight The output array for fixed heights (passed by reference).
+ * @param o_arrMixVolume The output array for mix volumes (passed by reference).
+ * @param i_numElements The number of elements to add to the arrays.
+ */
+private function PopulateDummyArrays(
+    variable & o_arrFixedHeight[],
+    variable & o_arrMixVolume[],
+    variable i_numElements
+) void {
+    private variable l_idx;
+
+    // Clear arrays before populating
+    o_arrFixedHeight.SetSize(0);
+    o_arrMixVolume.SetSize(0);
+
+    // Add dummy values (0) for each element
+    for (l_idx = 0; l_idx < i_numElements; l_idx++) {
+        o_arrFixedHeight.AddAsLast(0);
+        o_arrMixVolume.AddAsLast(0);
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:53$$checksum=00000000$$length=1358$$

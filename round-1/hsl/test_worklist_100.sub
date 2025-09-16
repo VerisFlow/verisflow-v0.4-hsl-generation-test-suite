@@ -1,0 +1,30 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function l_f_PadArrayWithZeros(variable i_size, variable & o_array[]) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // NOTE: Do NOT call _ExitLibrary() functions here.
+}
+
+/**
+ * @brief Pads an array with zeros up to a specified size.
+ * @param i_size The desired size of the array.
+ * @param o_array The array to be padded (passed by reference).
+ */
+private function l_f_PadArrayWithZeros(variable i_size, variable & o_array[]) void {
+    private variable l_idx;
+    o_array.SetSize(0); // Clear array before populating
+    for (l_idx = 0; l_idx < i_size; l_idx++) {
+        o_array.AddAsLast(0.0); // Pad with 0.0 for heights/volumes
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:54$$checksum=00000000$$length=998$$

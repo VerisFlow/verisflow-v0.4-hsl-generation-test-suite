@@ -1,0 +1,127 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function PerformBatchedTransfers(variable & i_arr_SourceLabwareId[], variable & i_arr_SourcePositionId[], variable & i_arr_TargetLabwareId[], variable & i_arr_TargetPositionId[], variable & i_arr_Volume[], sequence i_seqTips, variable i_LiquidClass, variable i_TipVolRangeLabel) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // _ExitLibrary() is intentionally not called here as per rules.
+}
+
+/**
+ * @brief Performs batched liquid transfers for a specific tip volume range.
+ * @param i_arr_SourceLabwareId Array of source labware IDs.
+ * @param i_arr_SourcePositionId Array of source well positions.
+ * @param i_arr_TargetLabwareId Array of target labware IDs.
+ * @param i_arr_TargetPositionId Array of target well positions.
+ * @param i_arr_Volume Array of volumes to transfer.
+ * @param i_seqTips The tip sequence to use.
+ * @param i_LiquidClass The liquid class to use.
+ * @param i_TipVolRangeLabel Label for logging the current tip volume range.
+ */
+private function PerformBatchedTransfers(variable & i_arr_SourceLabwareId[], variable & i_arr_SourcePositionId[], variable & i_arr_TargetLabwareId[], variable & i_arr_TargetPositionId[], variable & i_arr_Volume[], sequence i_seqTips, variable i_LiquidClass, variable i_TipVolRangeLabel) void {
+    // Local variable declarations
+    private variable l_totalTransfers;
+    private variable l_batchStartIdx;
+    private variable l_channelIdx;
+    private variable l_currentTransferIdx;
+    private variable l_activeChannelsInBatch;
+    private variable l_channelPattern;
+    private variable l_strPrefix;
+    private variable l_strSuffix;
+    private variable l_strPatternLength;
+    private variable l_loopIdx;
+
+    private sequence l_seqSourceBatch;
+    private sequence l_seqTargetBatch;
+
+    private variable l_arr_SourceLabwareId_Batch[];
+    private variable l_arr_SourcePositionId_Batch[];
+    private variable l_arr_TargetLabwareId_Batch[];
+    private variable l_arr_TargetPositionId_Batch[];
+    private variable l_arr_Volume_Batch[];
+
+    private variable l_arr_FixHeight_Asp[];
+    private variable l_arr_MixVolume_Asp[];
+    private variable l_arr_FixHeight_Disp[];
+    private variable l_arr_MixVolume_Disp[];
+
+    // Get total number of transfers for this group
+    l_totalTransfers = i_arr_Volume.GetSize();
+
+    // Log the start of the transfer for this volume range
+    Trace("Starting batched transfers for: ", i_TipVolRangeLabel, " (Total: ", StrIStr(l_totalTransfers), " transfers)");
+
+    // Loop through transfers in batches of 8
+    l_batchStartIdx = 0;
+    for (l_batchStartIdx = 0; l_batchStartIdx < l_totalTransfers; l_batchStartIdx = l_batchStartIdx + 8) {
+        // Reset batch arrays for current pipetting cycle
+        l_arr_SourceLabwareId_Batch.SetSize(0);
+        l_arr_SourcePositionId_Batch.SetSize(0);
+        l_arr_TargetLabwareId_Batch.SetSize(0);
+        l_arr_TargetPositionId_Batch.SetSize(0);
+        l_arr_Volume_Batch.SetSize(0);
+
+        l_arr_FixHeight_Asp.SetSize(0);
+        l_arr_MixVolume_Asp.SetSize(0);
+        l_arr_FixHeight_Disp.SetSize(0);
+        l_arr_MixVolume_Disp.SetSize(0);
+
+        l_channelPattern = "00000000";
+        l_activeChannelsInBatch = 0;
+        l_strPatternLength = StrGetLength(l_channelPattern);
+
+        // Populate batch arrays and construct channel pattern for up to 8 channels
+        l_channelIdx = 0;
+        for (l_channelIdx = 0; l_channelIdx < 8; l_channelIdx++) {
+            l_currentTransferIdx = l_batchStartIdx + l_channelIdx;
+            if (l_currentTransferIdx < l_totalTransfers) {
+                l_arr_SourceLabwareId_Batch.AddAsLast(i_arr_SourceLabwareId.GetAt(l_currentTransferIdx));
+                l_arr_SourcePositionId_Batch.AddAsLast(i_arr_SourcePositionId.GetAt(l_currentTransferIdx));
+                l_arr_TargetLabwareId_Batch.AddAsLast(i_arr_TargetLabwareId.GetAt(l_currentTransferIdx));
+                l_arr_TargetPositionId_Batch.AddAsLast(i_arr_TargetPositionId.GetAt(l_currentTransferIdx));
+                l_arr_Volume_Batch.AddAsLast(i_arr_Volume.GetAt(l_currentTransferIdx));
+                
+                // Add placeholder values for aspiration/dispense parameter arrays
+                l_arr_FixHeight_Asp.AddAsLast(0.0); // No specific fixed height provided, use 0
+                l_arr_MixVolume_Asp.AddAsLast(0.0); // No mixing cycles, use 0
+                l_arr_FixHeight_Disp.AddAsLast(0.0); // No specific fixed height provided, use 0
+                l_arr_MixVolume_Disp.AddAsLast(0.0); // No mixing cycles, use 0
+
+                // Update channel pattern string for active channels
+                l_strPrefix = StrMid(l_channelPattern, 0, l_channelIdx);
+                l_strSuffix = StrMid(l_channelPattern, l_channelIdx + 1, l_strPatternLength - (l_channelIdx + 1));
+                l_channelPattern = StrConcat2(StrConcat2(l_strPrefix, "1"), l_strSuffix);
+                
+                l_activeChannelsInBatch = l_activeChannelsInBatch + 1;
+            } else {
+                // No more transfers for this batch
+                break;
+            }
+        }
+
+        // Create source and target sequences for the current batch
+        Task_Sequence::Create(l_seqSourceBatch, l_arr_SourceLabwareId_Batch, l_arr_SourcePositionId_Batch);
+        Task_Sequence::Create(l_seqTargetBatch, l_arr_TargetLabwareId_Batch, l_arr_TargetPositionId_Batch);
+
+        // Set aspiration parameters
+        // cLLD: Medium (3), Submerge: 2.0mm, Retract: 2.0mm, LiquidFollowing: On (1), Mixing: Off (0)
+        Task_Pipettor1000_20::SetAspirationParameter(3, 2.0, l_arr_FixHeight_Asp, 2.0, 1, 0, 0, l_arr_MixVolume_Asp, 0);
+
+        // Set dispense parameters
+        // cLLD: Medium (3), Submerge: 2.0mm, Retract: 2.0mm, LiquidFollowing: On (1), Mixing: Off (0)
+        Task_Pipettor1000_20::SetDispenseParameter(3, 2.0, l_arr_FixHeight_Disp, 2.0, 1, 0, 0, l_arr_MixVolume_Disp);
+
+        // Execute the pipetting task for the current batch
+        Trace("Executing batch starting at index ", StrIStr(l_batchStartIdx), " with ", StrIStr(l_activeChannelsInBatch), " active channels. Pattern: ", l_channelPattern);
+        Task_Pipettor1000_20::Run(ML_STAR, l_seqSourceBatch, l_seqTargetBatch, i_seqTips, ML_STAR.Waste08, l_arr_Volume_Batch, l_channelPattern, i_LiquidClass, StrConcat2("Liquid Transfer ", i_TipVolRangeLabel), 0); // ReuseTips = 0 (new tips)
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 08:41$$checksum=00000000$$length=6701$$

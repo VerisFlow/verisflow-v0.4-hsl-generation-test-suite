@@ -1,0 +1,107 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function CategorizeTransfers(
+    variable & i_arr_RawSourceLabwareId[], variable & i_arr_RawSourcePositionId[],
+    variable & i_arr_RawTargetLabwareId[], variable & i_arr_RawTargetPositionId[],
+    variable & i_arr_RawVolume[],
+    variable & o_arr_SourceLabwareId_50uL[], variable & o_arr_SourcePositionId_50uL[],
+    variable & o_arr_TargetLabwareId_50uL[], variable & o_arr_TargetPositionId_50uL[],
+    variable & o_arr_Volume_50uL[],
+    variable & o_arr_SourceLabwareId_300uL[], variable & o_arr_SourcePositionId_300uL[],
+    variable & o_arr_TargetLabwareId_300uL[], variable & o_arr_TargetPositionId_300uL[],
+    variable & o_arr_Volume_300uL[]
+) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Categorizes liquid transfers into groups based on volume ranges for tip selection.
+ * @param i_arr_RawSourceLabwareId[] Input array of source labware IDs.
+ * @param i_arr_RawSourcePositionId[] Input array of source positions.
+ * @param i_arr_RawTargetLabwareId[] Input array of target labware IDs.
+ * @param i_arr_RawTargetPositionId[] Input array of target positions.
+ * @param i_arr_RawVolume[] Input array of volumes.
+ * @param o_arr_SourceLabwareId_50uL[] Output array for 50uL tip transfers source labware IDs.
+ * @param o_arr_SourcePositionId_50uL[] Output array for 50uL tip transfers source positions.
+ * @param o_arr_TargetLabwareId_50uL[] Output array for 50uL tip transfers target labware IDs.
+ * @param o_arr_TargetPositionId_50uL[] Output array for 50uL tip transfers target positions.
+ * @param o_arr_Volume_50uL[] Output array for 50uL tip transfers volumes.
+ * @param o_arr_SourceLabwareId_300uL[] Output array for 300uL tip transfers source labware IDs.
+ * @param o_arr_SourcePositionId_300uL[] Output array for 300uL tip transfers source positions.
+ * @param o_arr_TargetLabwareId_300uL[] Output array for 300uL tip transfers target labware IDs.
+ * @param o_arr_TargetPositionId_300uL[] Output array for 300uL tip transfers target positions.
+ * @param o_arr_Volume_300uL[] Output array for 300uL tip transfers volumes.
+ */
+private function CategorizeTransfers(
+    variable & i_arr_RawSourceLabwareId[], variable & i_arr_RawSourcePositionId[],
+    variable & i_arr_RawTargetLabwareId[], variable & i_arr_RawTargetPositionId[],
+    variable & i_arr_RawVolume[],
+    variable & o_arr_SourceLabwareId_50uL[], variable & o_arr_SourcePositionId_50uL[],
+    variable & o_arr_TargetLabwareId_50uL[], variable & o_arr_TargetPositionId_50uL[],
+    variable & o_arr_Volume_50uL[],
+    variable & o_arr_SourceLabwareId_300uL[], variable & o_arr_SourcePositionId_300uL[],
+    variable & o_arr_TargetLabwareId_300uL[], variable & o_arr_TargetPositionId_300uL[],
+    variable & o_arr_Volume_300uL[]
+) void {
+    private variable l_i;
+    private variable l_volume;
+    private variable l_rawWorklistSize;
+
+    // Clear all output arrays before populating
+    o_arr_SourceLabwareId_50uL.SetSize(0);
+    o_arr_SourcePositionId_50uL.SetSize(0);
+    o_arr_TargetLabwareId_50uL.SetSize(0);
+    o_arr_TargetPositionId_50uL.SetSize(0);
+    o_arr_Volume_50uL.SetSize(0);
+
+    o_arr_SourceLabwareId_300uL.SetSize(0);
+    o_arr_SourcePositionId_300uL.SetSize(0);
+    o_arr_TargetLabwareId_300uL.SetSize(0);
+    o_arr_TargetPositionId_300uL.SetSize(0);
+    o_arr_Volume_300uL.SetSize(0);
+
+    l_rawWorklistSize = i_arr_RawVolume.GetSize();
+
+    for (l_i = 0; l_i < l_rawWorklistSize; l_i++) {
+        l_volume = i_arr_RawVolume.GetAt(l_i);
+
+        // Categorization rules for tip selection:
+        // (0,10]: Use 10 µL tips (not present in this worklist)
+        // (10,50]: Use 50 µL tips
+        // (50,300]: Use 300 µL tips
+        // (300,1000]: Use 1000 µL tips (not present in this worklist)
+
+        // Check for 50 µL tip category
+        if (l_volume > 10) {
+            if (l_volume <= 50) {
+                o_arr_SourceLabwareId_50uL.AddAsLast(i_arr_RawSourceLabwareId.GetAt(l_i));
+                o_arr_SourcePositionId_50uL.AddAsLast(i_arr_RawSourcePositionId.GetAt(l_i));
+                o_arr_TargetLabwareId_50uL.AddAsLast(i_arr_RawTargetLabwareId.GetAt(l_i));
+                o_arr_TargetPositionId_50uL.AddAsLast(i_arr_RawTargetPositionId.GetAt(l_i));
+                o_arr_Volume_50uL.AddAsLast(l_volume);
+            }
+        }
+        
+        // Check for 300 µL tip category
+        if (l_volume > 50) {
+            if (l_volume <= 300) {
+                o_arr_SourceLabwareId_300uL.AddAsLast(i_arr_RawSourceLabwareId.GetAt(l_i));
+                o_arr_SourcePositionId_300uL.AddAsLast(i_arr_RawSourcePositionId.GetAt(l_i));
+                o_arr_TargetLabwareId_300uL.AddAsLast(i_arr_RawTargetLabwareId.GetAt(l_i));
+                o_arr_TargetPositionId_300uL.AddAsLast(i_arr_RawTargetPositionId.GetAt(l_i));
+                o_arr_Volume_300uL.AddAsLast(l_volume);
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:22$$checksum=00000000$$length=5188$$

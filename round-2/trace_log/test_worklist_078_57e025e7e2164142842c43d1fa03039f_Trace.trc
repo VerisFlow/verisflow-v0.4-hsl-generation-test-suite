@@ -1,0 +1,66 @@
+2025-09-16 18:07:01> SYSTEM : Analyze method - start; Method file C:\Users\Chu\Downloads\test_worklist_078.hsl
+2025-09-16 18:07:03> Microlab® STAR : Communication - progress; Connection to instrument is created.
+2025-09-16 18:07:04> SYSTEM : Analyze method - complete; 
+2025-09-16 18:07:08> SYSTEM : Start method - start; 
+2025-09-16 18:07:08> SYSTEM : Start method - progress; User name: Chu
+2025-09-16 18:07:08> SYSTEM : Start method - progress; Phoenix software version: 4.5.0.7977
+2025-09-16 18:07:09> SYSTEM : Start method - progress; Database version: Standard
+2025-09-16 18:07:09> SYSTEM : Start method - progress; Sample tracking: Off
+2025-09-16 18:07:09> SYSTEM : Start method - progress; Vector Database: On
+2025-09-16 18:07:09> SYSTEM : Start method - progress; Vector Database connection: Database 'HamiltonVectorDB' on Microsoft SQL Server 'LOCALHOST\HAMILTON' with trusted connection
+2025-09-16 18:07:09> Microlab® STAR : Start method command - start;
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Microlab® STAR software version: 4.5.0.5217
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Serial number of Instrument: 0000
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of main module: 0.0X 2002-05-08
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of 1000µl channels: 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of 5ml channels: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of labware handling channels: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of X drive: 0.0X 2002-05-08
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of auto load: 0.0X 2002-05-08
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of iSWAP: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of washer 1: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of washer 2: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of temperature-controlled carrier 1: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of temperature-controlled carrier 2: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of CO-RE 96 Head: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of pump station 1: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of pump station 2: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of pump station 3: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of nano dispenser: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of nano dispenser pressure unit: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of CO-RE 384 Head: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of tube gripper: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of camera channel: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of gel card gripper: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of punch card gripper: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of puncher module: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 1 module 1: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 1 module 2: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 2 module 1: not installed
+2025-09-16 18:07:09> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 2 module 2: not installed
+2025-09-16 18:07:11> Microlab® STAR : Start method command - complete;
+2025-09-16 18:07:11> SYSTEM : Start method - complete; 
+2025-09-16 18:07:11> SYSTEM : Execute method - start; Method file C:\Users\Chu\Downloads\test_worklist_078.hsl
+2025-09-16 18:07:11> USER : Trace - complete; Is Simulation Mode? true
+2025-09-16 18:07:11> Microlab® STAR : Initialize (Single Step) - start;
+2025-09-16 18:07:11> Microlab® STAR : Initialize (Single Step) - complete;  > channel 1: Waste,  > channel 2: Waste,  > channel 3: Waste,  > channel 4: Waste,  > channel 5: Waste,  > channel 6: Waste,  > channel 7: Waste,  > channel 8: Waste, 
+2025-09-16 18:07:12> SYSTEM : Execute method - error; An error occurred while running Vector.  The error description is: C:\Users\Chu\Downloads\test_worklist_078.sub(75) : left hand side of expression is not a number (0x23 - 0x2 - 0x4) , 
+2025-09-16 18:07:12> SYSTEM : Method has been aborted by the system - complete; 
+2025-09-16 18:07:12> SYSTEM : Abort method - start; 
+2025-09-16 18:07:12> Microlab® STAR : Abort requested command - start;
+2025-09-16 18:07:12> Microlab® STAR : Abort requested command - complete;
+2025-09-16 18:07:12> Microlab® STAR : Start Method Abort Handler command - start;
+2025-09-16 18:07:12> Microlab® STAR : Start Method Abort Handler command - complete;
+2025-09-16 18:07:12> Microlab® STAR : Abort command - start;
+2025-09-16 18:07:12> Microlab® STAR : Abort command - complete;
+2025-09-16 18:07:12> SYSTEM : Abort method - complete; 
+2025-09-16 18:07:12> SYSTEM : Execute method - complete with error; 
+2025-09-16 18:07:12> SYSTEM : End method - start; 
+2025-09-16 18:07:12> Microlab® STAR : End method command - start;
+2025-09-16 18:07:12> Microlab® STAR : Clean up instrument - progress; Move up 1000ul channels
+2025-09-16 18:07:12> Microlab® STAR : Clean up instrument - progress; Move down auto load Y drive
+2025-09-16 18:07:12> Microlab® STAR : Clean up instrument - progress; Spreading channels
+2025-09-16 18:07:12> Microlab® STAR : Clean up instrument - progress; Switch off loading lights
+2025-09-16 18:07:12> Microlab® STAR : End method command - complete;
+2025-09-16 18:07:12> SYSTEM : End method - complete; 
+2025-09-16 18:07:17> SYSTEM : File checksum - written; $$author=Chu$$valid=0$$time=2025-09-16 18:07$$checksum=face0d2c$$length=132$$

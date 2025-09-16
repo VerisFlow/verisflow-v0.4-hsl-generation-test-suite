@@ -1,0 +1,36 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function GetChannelPattern(variable i_numChannels) variable;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // _ExitLibrary() is intentionally not called here as per rules.
+}
+
+/**
+ * @brief Generates a channel pattern string (e.g., "11111100") based on the number of active channels.
+ *        Pads with '0's to ensure an 8-character string for an 8-channel pipettor.
+ * @param i_numChannels The number of active channels.
+ * @return A string representing the channel pattern.
+ */
+private function GetChannelPattern(variable i_numChannels) variable {
+    private variable l_pattern;
+    private variable l_i;
+    l_pattern = "";
+    for (l_i = 0; l_i < i_numChannels; l_i++) {
+        l_pattern = StrConcat2(l_pattern, "1");
+    }
+    for (l_i = i_numChannels; l_i < 8; l_i++) { // Always pad to 8 channels for a 8-channel pipettor
+        l_pattern = StrConcat2(l_pattern, "0");
+    }
+    return (l_pattern);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:13$$checksum=00000000$$length=1260$$

@@ -1,0 +1,50 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function OnAbort() void;
+private function PopulatePaddingArray(variable & o_arrPadding[], variable i_size, variable i_value) void;
+private function GetChannelPattern(variable i_numChannels) variable;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+private function OnAbort() void {
+    // Abort handling logic can be added here, but _ExitLibrary() must not be called here.
+}
+
+/**
+ * @brief Populates an array with a specified value for a given size.
+ * @param o_arrPadding[] The array to be populated (passed by reference).
+ * @param i_size The desired size of the array.
+ * @param i_value The value to fill the array with.
+ */
+private function PopulatePaddingArray(variable & o_arrPadding[], variable i_size, variable i_value) void {
+    o_arrPadding.SetSize(0); // Clear array before populating
+    private variable l_idx;
+    for (l_idx = 0; l_idx < i_size; l_idx++) {
+        o_arrPadding.AddAsLast(i_value);
+    }
+}
+
+/**
+ * @brief Generates an 8-character binary channel pattern string (e.g., "11100000").
+ * @param i_numChannels The number of active channels from 1 to 8.
+ * @return A string representing the channel pattern.
+ */
+private function GetChannelPattern(variable i_numChannels) variable {
+    private variable l_patternString;
+    l_patternString = "";
+    private variable l_idx;
+    for (l_idx = 0; l_idx < 8; l_idx++) {
+        if (l_idx < i_numChannels) {
+            l_patternString = StrConcat2(l_patternString, "1");
+        } else {
+            l_patternString = StrConcat2(l_patternString, "0");
+        }
+    }
+    return (l_patternString);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:49$$checksum=00000000$$length=1815$$

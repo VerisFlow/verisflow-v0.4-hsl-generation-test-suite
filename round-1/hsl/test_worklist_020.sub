@@ -1,0 +1,13 @@
+// --- Submethod Forward Declarations ---
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // _ExitLibrary calls are not permitted within OnAbort.
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 08:49$$checksum=00000000$$length=313$$

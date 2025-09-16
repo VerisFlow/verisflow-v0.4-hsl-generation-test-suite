@@ -1,0 +1,97 @@
+// --- Submethod Forward Declarations ---
+private function ProcessTransfers(variable & i_arr_SourceLabwareId[], variable & i_arr_SourcePositionId[], variable & i_arr_TargetLabwareId[], variable & i_arr_TargetPositionId[], variable & i_arr_Volume[], sequence i_seqTips, variable i_LiquidClassName, variable i_ReuseTips) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here, no library calls are permitted.
+}
+
+/**
+ * @brief Performs a series of liquid transfers based on provided arrays.
+ * @param i_arr_SourceLabwareId[] Array of source labware IDs.
+ * @param i_arr_SourcePositionId[] Array of source positions.
+ * @param i_arr_TargetLabwareId[] Array of target labware IDs.
+ * @param i_arr_TargetPositionId[] Array of target positions.
+ * @param i_arr_Volume[] Array of volumes to transfer.
+ * @param i_seqTips The tip sequence to use.
+ * @param i_LiquidClassName The liquid class name (string) to use.
+ * @param i_ReuseTips Whether to reuse tips (1 for true, 0 for false).
+ */
+private function ProcessTransfers(variable & i_arr_SourceLabwareId[], variable & i_arr_SourcePositionId[], variable & i_arr_TargetLabwareId[], variable & i_arr_TargetPositionId[], variable & i_arr_Volume[], sequence i_seqTips, variable i_LiquidClassName, variable i_ReuseTips) void {
+    // Local variable declarations
+    private variable l_currentTransferCount;
+    private variable l_index;
+    private variable l_dummyValue;
+    private sequence l_seqSource;
+    private sequence l_seqTarget;
+    private variable l_arr_dummyFixHeight[];
+    private variable l_arr_dummyMixVolume[];
+    private variable l_asp_cLLD;
+    private variable l_asp_Submerge;
+    private variable l_asp_RetractDistance;
+    private variable l_asp_LiquidFollowing;
+    private variable l_asp_MixingCycles;
+    private variable l_asp_MixPosition;
+    private variable l_asp_AspirationMode;
+    private variable l_dis_cLLD;
+    private variable l_dis_Submerge;
+    private variable l_dis_RetractDistance;
+    private variable l_dis_LiquidFollowing;
+    private variable l_dis_MixingCycles;
+    private variable l_dis_MixPosition;
+    private variable l_logLabel;
+
+    // Get the number of transfers in this group
+    l_currentTransferCount = i_arr_Volume.GetSize();
+
+    // Create source and target sequences from the input arrays
+    Task_Sequence::Create(l_seqSource, i_arr_SourceLabwareId, i_arr_SourcePositionId);
+    Task_Sequence::Create(l_seqTarget, i_arr_TargetLabwareId, i_arr_TargetPositionId);
+
+    // Initialize dummy arrays to match the size of transfers for pipetting parameters
+    l_arr_dummyFixHeight.SetSize(0);
+    l_arr_dummyMixVolume.SetSize(0);
+    l_dummyValue = 0; // Padding value for unused array parameters
+
+    for (l_index = 0; l_index < l_currentTransferCount; l_index++) {
+        l_arr_dummyFixHeight.AddAsLast(l_dummyValue);
+        l_arr_dummyMixVolume.AddAsLast(l_dummyValue);
+    }
+
+    // Set aspiration parameters
+    l_asp_cLLD = 3; // Medium sensitivity
+    l_asp_Submerge = 1; // 1 mm submerge
+    l_asp_RetractDistance = 1; // 1 mm retract
+    l_asp_LiquidFollowing = 1; // Enable liquid following
+    l_asp_MixingCycles = 0; // No pre-aspiration mixing
+    l_asp_MixPosition = 0; // Not used as mixing cycles is 0
+    l_asp_AspirationMode = 0; // Standard Aspiration
+    Task_Pipettor1000_20::SetAspirationParameter(l_asp_cLLD, l_asp_Submerge, l_arr_dummyFixHeight, l_asp_RetractDistance, l_asp_LiquidFollowing, l_asp_MixingCycles, l_asp_MixPosition, l_arr_dummyMixVolume, l_asp_AspirationMode);
+
+    // Set dispense parameters
+    l_dis_cLLD = 3; // Medium sensitivity
+    l_dis_Submerge = 1; // 1 mm submerge
+    l_dis_RetractDistance = 1; // 1 mm retract
+    l_dis_LiquidFollowing = 1; // Enable liquid following
+    l_dis_MixingCycles = 0; // No post-dispense mixing
+    l_dis_MixPosition = 0; // Not used as mixing cycles is 0
+    Task_Pipettor1000_20::SetDispenseParameter(l_dis_cLLD, l_dis_Submerge, l_arr_dummyFixHeight, l_dis_RetractDistance, l_dis_LiquidFollowing, l_dis_MixingCycles, l_dis_MixPosition, l_arr_dummyMixVolume);
+
+    // Set log label based on liquid class
+    if (i_LiquidClassName == t_liquidClass50ul) {
+        l_logLabel = "Transfer 50ul Volumes";
+    } else if (i_LiquidClassName == t_liquidClass300ul) {
+        l_logLabel = "Transfer 300ul Volumes";
+    } else {
+        l_logLabel = "General Volume Transfer";
+    }
+
+    // Execute the pipetting task
+    Task_Pipettor1000_20::Run(ML_STAR, l_seqSource, l_seqTarget, i_seqTips, ML_STAR.Waste08, i_arr_Volume, "11111111", i_LiquidClassName, l_logLabel, i_ReuseTips);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:04$$checksum=00000000$$length=4710$$

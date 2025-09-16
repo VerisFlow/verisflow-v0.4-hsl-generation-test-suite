@@ -1,0 +1,241 @@
+/**
+ * @file: AutomatedVolumeTransfers.hsl
+ * @author: VerisFlow
+ * @generated: AI-generated code. Accuracy and suitability are not guaranteed. Use at your own risk.
+ * @description:
+ * This method performs liquid transfers from Plate_10 to Plate_4 based on a worklist,
+ * categorizing transfers by volume to use appropriate tip sizes and liquid classes,
+ * and utilizing all channels of the multichannel pipette.
+ */
+
+ namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Pipettor1000.20.hs_" }
+ namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Instrument.hs_" }
+ namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Sequence.hs_" }
+ namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Move.hs_" }
+ namespace _Method { #include "HSLStrLib.hsl" }
+ namespace _Method { #include "HSLMETEDLib.hs_" }
+ namespace _Method { #include "HSLMECCLib.hs_" }
+ namespace _Method { #include "HSLML_STARLib.hsl" }
+
+ // This line MUST use the .lay file path from context and the literal "ML_STAR" and "hslTrue" arguments.
+ global device ML_STAR ("C:\\Users\\Public\\VerisDeck\\DeckDemoTips.lay", "ML_STAR", hslTrue);
+
+ namespace _Method { #include __filename__ ".sub" }
+
+
+ // --- GLOBAL VARIABLE DECLARATIONS ---
+ // All other global 'variable' and 'sequence' objects MUST be declared here.
+ global variable t_arrAllSourceLabwareId[];
+ global variable t_arrAllSourcePositionId[];
+ global variable t_arrAllTargetLabwareId[];
+ global variable t_arrAllTargetPositionId[];
+ global variable t_arrAllVolumes[];
+
+ // --- END GLOBALS ---
+
+
+ namespace _Method { method main(  ) void {
+    // All local variables MUST be declared here at the top of main.
+    private variable l_i;
+    private variable l_arr_aspFixHeight[];
+    private variable l_arr_aspMixVolume[];
+    private variable l_arr_disFixHeight[];
+    private variable l_arr_disMixVolume[];
+    private variable l_channelPattern;
+
+    // Filtered arrays for (0, 10] uL transfers
+    private variable l_arrFilteredVolumes_0_10[];
+    private variable l_arrFilteredSourceLabwareId_0_10[];
+    private variable l_arrFilteredSourcePositionId_0_10[];
+    private variable l_arrFilteredTargetLabwareId_0_10[];
+    private variable l_arrFilteredTargetPositionId_0_10[];
+    private sequence l_seqSource_0_10;
+    private sequence l_seqTarget_0_10;
+
+    // Filtered arrays for (10, 50] uL transfers
+    private variable l_arrFilteredVolumes_10_50[];
+    private variable l_arrFilteredSourceLabwareId_10_50[];
+    private variable l_arrFilteredSourcePositionId_10_50[];
+    private variable l_arrFilteredTargetLabwareId_10_50[];
+    private variable l_arrFilteredTargetPositionId_10_50[];
+    private sequence l_seqSource_10_50;
+    private sequence l_seqTarget_10_50;
+
+    // Filtered arrays for (50, 300] uL transfers
+    private variable l_arrFilteredVolumes_50_300[];
+    private variable l_arrFilteredSourceLabwareId_50_300[];
+    private variable l_arrFilteredSourcePositionId_50_300[];
+    private variable l_arrFilteredTargetLabwareId_50_300[];
+    private variable l_arrFilteredTargetPositionId_50_300[];
+    private sequence l_seqSource_50_300;
+    private sequence l_seqTarget_50_300;
+    
+    // Filtered arrays for (300, 1000] uL transfers
+    private variable l_arrFilteredVolumes_300_1000[];
+    private variable l_arrFilteredSourceLabwareId_300_1000[];
+    private variable l_arrFilteredSourcePositionId_300_1000[];
+    private variable l_arrFilteredTargetLabwareId_300_1000[];
+    private variable l_arrFilteredTargetPositionId_300_1000[];
+    private sequence l_seqSource_300_1000;
+    private sequence l_seqTarget_300_1000;
+
+
+    // --- END LOCALS ---
+
+    // --- LIBRARY INITIALIZATION (Rule 27) ---
+    Task_Pipettor1000_20::_InitLibrary();
+    Task_Instrument::_InitLibrary();
+    Task_Sequence::_InitLibrary();
+    Task_Move::_InitLibrary();
+    
+    // --- ABORT HANDLER (Rule 22) ---
+    ::RegisterAbortHandler("OnAbort");
+
+    // --- MAIN LOGIC ---
+
+    // Configure instrument for simulation mode and initialize
+    Task_Instrument::OnlyAllowSimulation(ML_STAR);
+    Task_Instrument::Initialize(ML_STAR);
+
+    // Set channel pattern to use all 8 channels
+    l_channelPattern = "11111111";
+
+    // Initialize aspiration and dispense parameter arrays (padded for 8 channels)
+    l_arr_aspFixHeight.SetSize(8);
+    l_arr_aspMixVolume.SetSize(8);
+    l_arr_disFixHeight.SetSize(8);
+    l_arr_disMixVolume.SetSize(8);
+
+    // Pad with zeros as placeholder values (Rule 2)
+    for (l_i = 0; l_i < 8; l_i++) {
+        l_arr_aspFixHeight.SetAt(l_i, 0);
+        l_arr_aspMixVolume.SetAt(l_i, 0);
+        l_arr_disFixHeight.SetAt(l_i, 0);
+        l_arr_disMixVolume.SetAt(l_i, 0);
+    }
+    
+    // Clear global master arrays before populating from worklist
+    t_arrAllSourceLabwareId.SetSize(0);
+    t_arrAllSourcePositionId.SetSize(0);
+    t_arrAllTargetLabwareId.SetSize(0);
+    t_arrAllTargetPositionId.SetSize(0);
+    t_arrAllVolumes.SetSize(0);
+
+    // Populate master arrays with worklist data
+    // SLabwareId,SPositionId,TLabwareId,TPositionId,Volume
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("C4"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("C10"); t_arrAllVolumes.AddAsLast(44.09);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("A1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("A7"); t_arrAllVolumes.AddAsLast(45.74);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("D2"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("D8"); t_arrAllVolumes.AddAsLast(47.39);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("F5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("F11"); t_arrAllVolumes.AddAsLast(49.04);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("G5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("G11"); t_arrAllVolumes.AddAsLast(50.69);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("B2"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("B8"); t_arrAllVolumes.AddAsLast(52.34);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("H6"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("H12"); t_arrAllVolumes.AddAsLast(53.99);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("H2"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("H8"); t_arrAllVolumes.AddAsLast(55.64);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("D1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("D7"); t_arrAllVolumes.AddAsLast(57.29);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("A3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("A9"); t_arrAllVolumes.AddAsLast(58.94);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("F1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("F7"); t_arrAllVolumes.AddAsLast(60.59);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("G6"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("G12"); t_arrAllVolumes.AddAsLast(62.24);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("D3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("D9"); t_arrAllVolumes.AddAsLast(63.89);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("H5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("H11"); t_arrAllVolumes.AddAsLast(65.54);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("G1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("G7"); t_arrAllVolumes.AddAsLast(67.19);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("A4"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("A10"); t_arrAllVolumes.AddAsLast(68.84);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("F4"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("F10"); t_arrAllVolumes.AddAsLast(70.49);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("H1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("H7"); t_arrAllVolumes.AddAsLast(72.14);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("B4"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("B10"); t_arrAllVolumes.AddAsLast(73.79);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("F2"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("F8"); t_arrAllVolumes.AddAsLast(75.44);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("E6"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("E12"); t_arrAllVolumes.AddAsLast(77.09);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("C5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("C11"); t_arrAllVolumes.AddAsLast(78.74);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("B1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("B7"); t_arrAllVolumes.AddAsLast(80.39);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("H3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("H9"); t_arrAllVolumes.AddAsLast(82.04);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("C1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("C7"); t_arrAllVolumes.AddAsLast(83.69);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("B3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("B9"); t_arrAllVolumes.AddAsLast(85.34);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("C3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("C9"); t_arrAllVolumes.AddAsLast(86.99);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("C6"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("C12"); t_arrAllVolumes.AddAsLast(88.64);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("D5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("D11"); t_arrAllVolumes.AddAsLast(90.29);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("D4"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("D10"); t_arrAllVolumes.AddAsLast(91.94);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("A5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("A11"); t_arrAllVolumes.AddAsLast(93.59);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("G3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("G9"); t_arrAllVolumes.AddAsLast(95.24);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("B6"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("B12"); t_arrAllVolumes.AddAsLast(96.89);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("F3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("F9"); t_arrAllVolumes.AddAsLast(98.54);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("E5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("E11"); t_arrAllVolumes.AddAsLast(100.19);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("A2"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("A8"); t_arrAllVolumes.AddAsLast(101.84);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("E1"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("E7"); t_arrAllVolumes.AddAsLast(103.49);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("B5"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("B11"); t_arrAllVolumes.AddAsLast(105.14);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("A6"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("A12"); t_arrAllVolumes.AddAsLast(106.79);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("E3"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("E9"); t_arrAllVolumes.AddAsLast(108.44);
+    t_arrAllSourceLabwareId.AddAsLast("Plate_10"); t_arrAllSourcePositionId.AddAsLast("E2"); t_arrAllTargetLabwareId.AddAsLast("Plate_4"); t_arrAllTargetPositionId.AddAsLast("E8"); t_arrAllVolumes.AddAsLast(110.09);
+
+
+    // --- Filter and Execute (0, 10] uL Transfers ---
+    FilterTransfersByVolume(0, 10, t_arrAllVolumes, t_arrAllSourceLabwareId, t_arrAllSourcePositionId, t_arrAllTargetLabwareId, t_arrAllTargetPositionId, l_arrFilteredVolumes_0_10, l_arrFilteredSourceLabwareId_0_10, l_arrFilteredSourcePositionId_0_10, l_arrFilteredTargetLabwareId_0_10, l_arrFilteredTargetPositionId_0_10);
+    if (l_arrFilteredVolumes_0_10.GetSize() > 0) {
+        // Create source and target sequences for (0, 10] uL transfers
+        Task_Sequence::Create(l_seqSource_0_10, l_arrFilteredSourceLabwareId_0_10, l_arrFilteredSourcePositionId_0_10);
+        Task_Sequence::Create(l_seqTarget_0_10, l_arrFilteredTargetLabwareId_0_10, l_arrFilteredTargetPositionId_0_10);
+
+        // Set aspiration parameters for 10 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetAspirationParameter(4, 2, l_arr_aspFixHeight, 2, 1, 0, 0, l_arr_aspMixVolume, 0);
+        // Set dispense parameters for 10 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetDispenseParameter(4, 2, l_arr_disFixHeight, 2, 1, 0, 0, l_arr_disMixVolume);
+        
+        // Execute the pipetting task for (0, 10] uL using 10 uL tips
+        Task_Pipettor1000_20::Run(ML_STAR, l_seqSource_0_10, l_seqTarget_0_10, ML_STAR.seqTips10F, ML_STAR.Waste, l_arrFilteredVolumes_0_10, l_channelPattern, "LowVolumeFilter_Water_DispenseSurface", "Transfer (0, 10] uL", 0);
+    }
+
+    // --- Filter and Execute (10, 50] uL Transfers ---
+    FilterTransfersByVolume(10, 50, t_arrAllVolumes, t_arrAllSourceLabwareId, t_arrAllSourcePositionId, t_arrAllTargetLabwareId, t_arrAllTargetPositionId, l_arrFilteredVolumes_10_50, l_arrFilteredSourceLabwareId_10_50, l_arrFilteredSourcePositionId_10_50, l_arrFilteredTargetLabwareId_10_50, l_arrFilteredTargetPositionId_10_50);
+    if (l_arrFilteredVolumes_10_50.GetSize() > 0) {
+        // Create source and target sequences for (10, 50] uL transfers
+        Task_Sequence::Create(l_seqSource_10_50, l_arrFilteredSourceLabwareId_10_50, l_arrFilteredSourcePositionId_10_50);
+        Task_Sequence::Create(l_seqTarget_10_50, l_arrFilteredTargetLabwareId_10_50, l_arrFilteredTargetPositionId_10_50);
+
+        // Set aspiration parameters for 50 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetAspirationParameter(4, 2, l_arr_aspFixHeight, 2, 1, 0, 0, l_arr_aspMixVolume, 0);
+        // Set dispense parameters for 50 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetDispenseParameter(4, 2, l_arr_disFixHeight, 2, 1, 0, 0, l_arr_disMixVolume);
+        
+        // Execute the pipetting task for (10, 50] uL using 50 uL tips
+        Task_Pipettor1000_20::Run(ML_STAR, l_seqSource_10_50, l_seqTarget_10_50, ML_STAR.seqTips50F, ML_STAR.Waste, l_arrFilteredVolumes_10_50, l_channelPattern, "Tip_50ulFilter_Water_DispenseSurface_Empty", "Transfer (10, 50] uL", 0);
+    }
+
+    // --- Filter and Execute (50, 300] uL Transfers ---
+    FilterTransfersByVolume(50, 300, t_arrAllVolumes, t_arrAllSourceLabwareId, t_arrAllSourcePositionId, t_arrAllTargetLabwareId, t_arrAllTargetPositionId, l_arrFilteredVolumes_50_300, l_arrFilteredSourceLabwareId_50_300, l_arrFilteredSourcePositionId_50_300, l_arrFilteredTargetLabwareId_50_300, l_arrFilteredTargetPositionId_50_300);
+    if (l_arrFilteredVolumes_50_300.GetSize() > 0) {
+        // Create source and target sequences for (50, 300] uL transfers
+        Task_Sequence::Create(l_seqSource_50_300, l_arrFilteredSourceLabwareId_50_300, l_arrFilteredSourcePositionId_50_300);
+        Task_Sequence::Create(l_seqTarget_50_300, l_arrFilteredTargetLabwareId_50_300, l_arrFilteredTargetPositionId_50_300);
+
+        // Set aspiration parameters for 300 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetAspirationParameter(4, 2, l_arr_aspFixHeight, 2, 1, 0, 0, l_arr_aspMixVolume, 0);
+        // Set dispense parameters for 300 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetDispenseParameter(4, 2, l_arr_disFixHeight, 2, 1, 0, 0, l_arr_disMixVolume);
+        
+        // Execute the pipetting task for (50, 300] uL using 300 uL tips
+        Task_Pipettor1000_20::Run(ML_STAR, l_seqSource_50_300, l_seqTarget_50_300, ML_STAR.seqTips300F, ML_STAR.Waste, l_arrFilteredVolumes_50_300, l_channelPattern, "StandardVolumeFilter_Water_DispenseSurface", "Transfer (50, 300] uL", 0);
+    }
+
+    // --- Filter and Execute (300, 1000] uL Transfers ---
+    FilterTransfersByVolume(300, 1000, t_arrAllVolumes, t_arrAllSourceLabwareId, t_arrAllSourcePositionId, t_arrAllTargetLabwareId, t_arrAllTargetPositionId, l_arrFilteredVolumes_300_1000, l_arrFilteredSourceLabwareId_300_1000, l_arrFilteredSourcePositionId_300_1000, l_arrFilteredTargetLabwareId_300_1000, l_arrFilteredTargetPositionId_300_1000);
+    if (l_arrFilteredVolumes_300_1000.GetSize() > 0) {
+        // Create source and target sequences for (300, 1000] uL transfers
+        Task_Sequence::Create(l_seqSource_300_1000, l_arrFilteredSourceLabwareId_300_1000, l_arrFilteredSourcePositionId_300_1000);
+        Task_Sequence::Create(l_seqTarget_300_1000, l_arrFilteredTargetLabwareId_300_1000, l_arrFilteredTargetPositionId_300_1000);
+
+        // Set aspiration parameters for 1000 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetAspirationParameter(4, 2, l_arr_aspFixHeight, 2, 1, 0, 0, l_arr_aspMixVolume, 0);
+        // Set dispense parameters for 1000 uL tips: LLD=Low sensitivity(4), Submerge=2mm, Retract=2mm, LiquidFollowing=On(1), No Mixing
+        Task_Pipettor1000_20::SetDispenseParameter(4, 2, l_arr_disFixHeight, 2, 1, 0, 0, l_arr_disMixVolume);
+        
+        // Execute the pipetting task for (300, 1000] uL using 1000 uL tips
+        Task_Pipettor1000_20::Run(ML_STAR, l_seqSource_300_1000, l_seqTarget_300_1000, ML_STAR.seqTips1000F, ML_STAR.Waste, l_arrFilteredVolumes_300_1000, l_channelPattern, "HighVolumeFilter_Water_DispenseSurface", "Transfer (300, 1000] uL", 0);
+    }
+    
+    // --- LIBRARY CLEANUP (Rule 27) ---
+    Task_Pipettor1000_20::_ExitLibrary();
+    Task_Instrument::_ExitLibrary();
+    Task_Sequence::_ExitLibrary();
+    Task_Move::_ExitLibrary();
+    
+ }}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:36$$checksum=00000000$$length=20511$$
+// $$author=Chu$$valid=0$$time=2025-09-16 17:45$$checksum=9b97acea$$length=082$$

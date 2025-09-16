@@ -1,0 +1,85 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function FilterTransfersByVolume(variable i_minVolume, variable i_maxVolume, 
+                                         variable & i_arrMasterVolumes[], 
+                                         variable & i_arrMasterSourceLabwareIds[], 
+                                         variable & i_arrMasterSourcePositions[], 
+                                         variable & i_arrMasterTargetLabwareIds[], 
+                                         variable & i_arrMasterTargetPositions[],
+                                         variable & o_arrFilteredVolumes[], 
+                                         variable & o_arrFilteredSourceLabwareIds[], 
+                                         variable & o_arrFilteredSourcePositions[], 
+                                         variable & o_arrFilteredTargetLabwareIds[], 
+                                         variable & o_arrFilteredTargetPositions[]) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Filters a master list of transfers by a specified volume range.
+ * @param i_minVolume The minimum volume for filtering (exclusive).
+ * @param i_maxVolume The maximum volume for filtering (inclusive).
+ * @param i_arrMasterVolumes Master array of all transfer volumes.
+ * @param i_arrMasterSourceLabwareIds Master array of source labware IDs.
+ * @param i_arrMasterSourcePositions Master array of source positions.
+ * @param i_arrMasterTargetLabwareIds Master array of target labware IDs.
+ * @param i_arrMasterTargetPositions Master array of target positions.
+ * @param o_arrFilteredVolumes Output array for filtered volumes.
+ * @param o_arrFilteredSourceLabwareIds Output array for filtered source labware IDs.
+ * @param o_arrFilteredSourcePositions Output array for filtered source positions.
+ * @param o_arrFilteredTargetLabwareIds Output array for filtered target labware IDs.
+ * @param o_arrFilteredTargetPositions Output array for filtered target positions.
+ */
+private function FilterTransfersByVolume(variable i_minVolume, variable i_maxVolume, 
+                                         variable & i_arrMasterVolumes[], 
+                                         variable & i_arrMasterSourceLabwareIds[], 
+                                         variable & i_arrMasterSourcePositions[], 
+                                         variable & i_arrMasterTargetLabwareIds[], 
+                                         variable & i_arrMasterTargetPositions[],
+                                         variable & o_arrFilteredVolumes[], 
+                                         variable & o_arrFilteredSourceLabwareIds[], 
+                                         variable & o_arrFilteredSourcePositions[], 
+                                         variable & o_arrFilteredTargetLabwareIds[], 
+                                         variable & o_arrFilteredTargetPositions[]) void {
+    private variable l_i;
+    private variable l_currentVolume;
+    private variable l_masterArraySize;
+
+    // Clear output arrays before populating (Rule 23)
+    o_arrFilteredVolumes.SetSize(0);
+    o_arrFilteredSourceLabwareIds.SetSize(0);
+    o_arrFilteredSourcePositions.SetSize(0);
+    o_arrFilteredTargetLabwareIds.SetSize(0);
+    o_arrFilteredTargetPositions.SetSize(0);
+
+    l_masterArraySize = i_arrMasterVolumes.GetSize();
+
+    // Iterate through all master transfers
+    for (l_i = 0; l_i < l_masterArraySize; l_i++) {
+        l_currentVolume = i_arrMasterVolumes.GetAt(l_i);
+
+        // Check if the current volume is greater than the minimum (exclusive)
+        if (l_currentVolume > i_minVolume) {
+            // Check if the current volume is less than or equal to the maximum (inclusive)
+            // Using nested if for logical AND (Rule 11)
+            if (l_currentVolume <= i_maxVolume) {
+                // Add the transfer details to the filtered output arrays
+                o_arrFilteredVolumes.AddAsLast(l_currentVolume);
+                o_arrFilteredSourceLabwareIds.AddAsLast(i_arrMasterSourceLabwareIds.GetAt(l_i));
+                o_arrFilteredSourcePositions.AddAsLast(i_arrMasterSourcePositions.GetAt(l_i));
+                o_arrFilteredTargetLabwareIds.AddAsLast(i_arrMasterTargetLabwareIds.GetAt(l_i));
+                o_arrFilteredTargetPositions.AddAsLast(i_arrMasterTargetPositions.GetAt(l_i));
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:50$$checksum=00000000$$length=4669$$

@@ -1,0 +1,73 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function FilterTransfersByVolume(variable i_minVolume, variable i_maxVolume, variable & i_arrMasterVolumes[], variable & i_arrMasterSourceLabwareId[], variable & i_arrMasterSourcePositionId[], variable & i_arrMasterTargetLabwareId[], variable & i_arrMasterTargetPositionId[], variable & o_arrFilteredVolumes[], variable & o_arrFilteredSourceLabwareId[], variable & o_arrFilteredSourcePositionId[], variable & o_arrFilteredTargetLabwareId[], variable & o_arrFilteredTargetPositionId[]) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Filters a master list of transfers by a specified volume range.
+ * @param i_minVolume The minimum volume for filtering (exclusive).
+ * @param i_maxVolume The maximum volume for filtering (inclusive).
+ * @param i_arrMasterVolumes[] The master array of all transfer volumes.
+ * @param i_arrMasterSourceLabwareId[] The master array of source labware IDs.
+ * @param i_arrMasterSourcePositionId[] The master array of source position IDs.
+ * @param i_arrMasterTargetLabwareId[] The master array of target labware IDs.
+ * @param i_arrMasterTargetPositionId[] The master array of target position IDs.
+ * @param o_arrFilteredVolumes[] Output array for filtered volumes.
+ * @param o_arrFilteredSourceLabwareId[] Output array for filtered source labware IDs.
+ * @param o_arrFilteredSourcePositionId[] Output array for filtered source position IDs.
+ * @param o_arrFilteredTargetLabwareId[] Output array for filtered target labware IDs.
+ * @param o_arrFilteredTargetPositionId[] Output array for filtered target position IDs.
+ */
+private function FilterTransfersByVolume(variable i_minVolume, variable i_maxVolume, variable & i_arrMasterVolumes[], variable & i_arrMasterSourceLabwareId[], variable & i_arrMasterSourcePositionId[], variable & i_arrMasterTargetLabwareId[], variable & i_arrMasterTargetPositionId[], variable & o_arrFilteredVolumes[], variable & o_arrFilteredSourceLabwareId[], variable & o_arrFilteredSourcePositionId[], variable & o_arrFilteredTargetLabwareId[], variable & o_arrFilteredTargetPositionId[]) void {
+    private variable l_i;
+    private variable l_currentVolume;
+    private variable l_masterArraySize;
+    private variable l_currentSourceLabwareId;
+    private variable l_currentSourcePositionId;
+    private variable l_currentTargetLabwareId;
+    private variable l_currentTargetPositionId;
+
+    // Reset output arrays to ensure they are empty before populating
+    o_arrFilteredVolumes.SetSize(0);
+    o_arrFilteredSourceLabwareId.SetSize(0);
+    o_arrFilteredSourcePositionId.SetSize(0);
+    o_arrFilteredTargetLabwareId.SetSize(0);
+    o_arrFilteredTargetPositionId.SetSize(0);
+
+    // Get the size of the master array for iteration
+    l_masterArraySize = i_arrMasterVolumes.GetSize();
+
+    // Loop through all master transfers
+    for (l_i = 0; l_i < l_masterArraySize; l_i++) {
+        // Retrieve current transfer details
+        l_currentVolume = i_arrMasterVolumes.GetAt(l_i);
+        l_currentSourceLabwareId = i_arrMasterSourceLabwareId.GetAt(l_i);
+        l_currentSourcePositionId = i_arrMasterSourcePositionId.GetAt(l_i);
+        l_currentTargetLabwareId = i_arrMasterTargetLabwareId.GetAt(l_i);
+        l_currentTargetPositionId = i_arrMasterTargetPositionId.GetAt(l_i);
+
+        // Check if the current volume falls within the specified range using nested IFs (Rule 11)
+        if (l_currentVolume > i_minVolume) {
+            if (l_currentVolume <= i_maxVolume) {
+                // Add matching transfer to the filtered output arrays
+                o_arrFilteredVolumes.AddAsLast(l_currentVolume);
+                o_arrFilteredSourceLabwareId.AddAsLast(l_currentSourceLabwareId);
+                o_arrFilteredSourcePositionId.AddAsLast(l_currentSourcePositionId);
+                o_arrFilteredTargetLabwareId.AddAsLast(l_currentTargetLabwareId);
+                o_arrFilteredTargetPositionId.AddAsLast(l_currentTargetPositionId);
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:44$$checksum=00000000$$length=4300$$

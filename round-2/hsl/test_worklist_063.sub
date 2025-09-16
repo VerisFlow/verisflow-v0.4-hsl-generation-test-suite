@@ -1,0 +1,59 @@
+// --- Submethod Forward Declarations ---
+private function FilterTransfersByVolume(variable i_minVolume, variable i_maxVolume, variable &i_arrMasterVolumes[], variable &i_arrMasterSourceLabwareId[], variable &i_arrMasterSourcePositionId[], variable &i_arrMasterTargetLabwareId[], variable &i_arrMasterTargetPositionId[], variable &o_arrFilteredVolumes[], variable &o_arrFilteredSourceLabwareId[], variable &o_arrFilteredSourcePositionId[], variable &o_arrFilteredTargetLabwareId[], variable &o_arrFilteredTargetPositionId[]) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // Library _ExitLibrary() calls are forbidden here.
+}
+
+/**
+ * @brief Filters liquid transfers from master arrays based on a specified volume range.
+ * @param i_minVolume The minimum volume for filtering (exclusive).
+ * @param i_maxVolume The maximum volume for filtering (inclusive).
+ * @param i_arrMasterVolumes[] Master array of all transfer volumes.
+ * @param i_arrMasterSourceLabwareId[] Master array of all source labware IDs.
+ * @param i_arrMasterSourcePositionId[] Master array of all source position IDs.
+ * @param i_arrMasterTargetLabwareId[] Master array of all target labware IDs.
+ * @param i_arrMasterTargetPositionId[] Master array of all target position IDs.
+ * @param o_arrFilteredVolumes[] Output array for volumes within the specified range.
+ * @param o_arrFilteredSourceLabwareId[] Output array for source labware IDs within the specified range.
+ * @param o_arrFilteredSourcePositionId[] Output array for source position IDs within the specified range.
+ * @param o_arrFilteredTargetLabwareId[] Output array for target labware IDs within the specified range.
+ * @param o_arrFilteredTargetPositionId[] Output array for target position IDs within the specified range.
+ */
+private function FilterTransfersByVolume(variable i_minVolume, variable i_maxVolume, variable &i_arrMasterVolumes[], variable &i_arrMasterSourceLabwareId[], variable &i_arrMasterSourcePositionId[], variable &i_arrMasterTargetLabwareId[], variable &i_arrMasterTargetPositionId[], variable &o_arrFilteredVolumes[], variable &o_arrFilteredSourceLabwareId[], variable &o_arrFilteredSourcePositionId[], variable &o_arrFilteredTargetLabwareId[], variable &o_arrFilteredTargetPositionId[]) void {
+    private variable l_i;
+    private variable l_currentVolume;
+
+    // Clear all output arrays before populating (Rule 23)
+    o_arrFilteredVolumes.SetSize(0);
+    o_arrFilteredSourceLabwareId.SetSize(0);
+    o_arrFilteredSourcePositionId.SetSize(0);
+    o_arrFilteredTargetLabwareId.SetSize(0);
+    o_arrFilteredTargetPositionId.SetSize(0);
+
+    // Loop through the master arrays to filter transfers
+    for (l_i = 0; l_i < i_arrMasterVolumes.GetSize(); l_i++) {
+        l_currentVolume = i_arrMasterVolumes.GetAt(l_i);
+
+        // Check if the current volume falls within the specified range (exclusive min, inclusive max)
+        // Using nested if statements to comply with Rule 11 (no AND/OR operators)
+        if (l_currentVolume > i_minVolume) {
+            if (l_currentVolume <= i_maxVolume) {
+                // Add the transfer details to the filtered output arrays
+                o_arrFilteredVolumes.AddAsLast(l_currentVolume);
+                o_arrFilteredSourceLabwareId.AddAsLast(i_arrMasterSourceLabwareId.GetAt(l_i));
+                o_arrFilteredSourcePositionId.AddAsLast(i_arrMasterSourcePositionId.GetAt(l_i));
+                o_arrFilteredTargetLabwareId.AddAsLast(i_arrMasterTargetLabwareId.GetAt(l_i));
+                o_arrFilteredTargetPositionId.AddAsLast(i_arrMasterTargetPositionId.GetAt(l_i));
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:46$$checksum=00000000$$length=3780$$

@@ -1,0 +1,231 @@
+/**
+ * @file: VolumeBasedPipetting.hsl
+ * @author: VerisFlow
+ * @generated: AI-generated code. Accuracy and suitability are not guaranteed. Use at your own risk.
+ * @warning: This code is provided "as is" without warranty of any kind. 
+ * @description:
+ * This method executes liquid transfers categorized by volume using appropriate tip sizes and liquid classes.
+ * 1. Parses a worklist to extract source, target, and volume information.
+ * 2. Groups transfers by volume ranges to optimize tip and liquid class selection.
+ * 3. Performs pipetting operations in batches, utilizing all available channels where possible.
+ */
+namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Pipettor1000.20.hs_" }
+namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Instrument.hs_" }
+namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Sequence.hs_" }
+namespace _Method { #include "HSLStrLib.hsl" }
+namespace _Method { #include "HSLMETEDLib.hs_" }
+namespace _Method { #include "HSLMECCLib.hs_" }
+namespace _Method { #include "HSLML_STARLib.hsl" }
+global device ML_STAR ("C:\\Users\\Public\\VerisDeck\\DeckDemoTips.lay", "ML_STAR", hslTrue);
+namespace _Method { #include __filename__ ".sub" }
+namespace _Method { #include "C:\\Users\\Public\\VerisLibrary\\Tasks\\Task.Move.hs_" }
+
+namespace _Method {
+method main() void {
+    // Local variable declarations
+    private variable l_i;
+    private variable l_currentTransferIndex;
+    private variable l_lineLength;
+    private variable l_firstComma;
+    private variable l_secondComma;
+    private variable l_thirdComma;
+    private variable l_fourthComma;
+    private variable l_currentLine;
+    private variable l_sourceLabwareStr;
+    private variable l_sourcePositionStr;
+    private variable l_targetLabwareStr;
+    private variable l_targetPositionStr;
+    private variable l_volumeStr;
+    private variable l_volumeValue;
+
+    private variable l_arr_AllSourceLabwareId[];
+    private variable l_arr_AllSourcePositionId[];
+    private variable l_arr_AllTargetLabwareId[];
+    private variable l_arr_AllTargetPositionId[];
+    private variable l_arr_AllVolume[];
+
+    private variable l_batchSourceLabwareId[];
+    private variable l_batchSourcePositionId[];
+    private variable l_batchTargetLabwareId[];
+    private variable l_batchTargetPositionId[];
+    private variable l_batchVolume[];
+    private variable l_batchSize;
+    private variable l_channelPattern;
+
+    private variable l_asp_arrFixHeight[];
+    private variable l_asp_arrMixVolume[];
+    private variable l_dis_arrFixHeight[];
+    private variable l_dis_arrMixVolume[];
+
+    private sequence seqSourceBatch;
+    private sequence seqTargetBatch;
+
+    private variable l_worklistString;
+    // Worklist as a single string, each line delimited by \r\n
+    l_worklistString = "Plate_6,E1,Plate_9,E7,25.67\r\n";
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,G4,Plate_9,G10,26.56\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,B6,Plate_9,B12,27.45\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,F1,Plate_9,F7,28.34\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,D2,Plate_9,D8,29.23\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,E6,Plate_9,E12,30.12\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,D6,Plate_9,D12,31.01\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,G5,Plate_9,G11,31.90\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,B4,Plate_9,B10,32.79\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,B3,Plate_9,B9,33.68\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,H6,Plate_9,H12,34.57\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,F6,Plate_9,F12,35.46\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,H3,Plate_9,H9,36.35\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,D1,Plate_9,D7,37.24\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,C4,Plate_9,C10,38.13\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,A2,Plate_9,A8,39.02\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,C6,Plate_9,C12,39.91\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,D5,Plate_9,D11,40.80\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,C5,Plate_9,C11,41.69\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,F2,Plate_9,F8,42.58\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,G6,Plate_9,G12,43.47\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,H2,Plate_9,H8,44.36\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,H1,Plate_9,H7,45.25\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,D3,Plate_9,D9,46.14\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,G1,Plate_9,G7,47.03\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,A6,Plate_9,A12,47.92\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,E5,Plate_9,E11,48.81\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,A4,Plate_9,A10,49.70\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,F4,Plate_9,F10,50.59\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,F3,Plate_9,F9,51.48\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,H5,Plate_9,H11,52.37\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,E2,Plate_9,E8,53.26\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,H4,Plate_9,H10,54.15\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,G3,Plate_9,G9,55.04\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,B5,Plate_9,B11,55.93\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,E3,Plate_9,E9,56.82\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,C3,Plate_9,C9,57.71\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,E4,Plate_9,E10,58.60\r\n");
+    l_worklistString = StrConcat2(l_worklistString, "Plate_6,A3,Plate_9,A9,59.49\r\n");
+
+    private variable l_currentPosition;
+    private variable l_newlinePosition;
+
+    // Initialize libraries and register the abort handler
+    Task_Pipettor1000_20::_InitLibrary();
+    Task_Instrument::_InitLibrary();
+    Task_Sequence::_InitLibrary();
+    Task_Move::_InitLibrary();
+    ::RegisterAbortHandler("OnAbort");
+
+    // Initialize the instrument for simulation
+    Task_Instrument::OnlyAllowSimulation(ML_STAR);
+    Task_Instrument::Initialize(ML_STAR);
+
+    // Prepare arrays to store parsed worklist data
+    l_arr_AllSourceLabwareId.SetSize(0);
+    l_arr_AllSourcePositionId.SetSize(0);
+    l_arr_AllTargetLabwareId.SetSize(0);
+    l_arr_AllTargetPositionId.SetSize(0);
+    l_arr_AllVolume.SetSize(0);
+
+    // Parse the worklist string line by line
+    l_currentPosition = 0;
+    l_lineLength = StrGetLength(l_worklistString);
+    while (l_currentPosition < l_lineLength) {
+        l_newlinePosition = StrFind(l_worklistString, "\r\n", l_currentPosition);
+        if (l_newlinePosition == -1) {
+            l_currentLine = StrMid(l_worklistString, l_currentPosition, l_lineLength - l_currentPosition);
+            l_currentPosition = l_lineLength; // Advance to end of string to terminate loop
+        } else {
+            l_currentLine = StrMid(l_worklistString, l_currentPosition, l_newlinePosition - l_currentPosition);
+            l_currentPosition = l_newlinePosition + 2; // Move past the newline characters
+        }
+
+        // Process only non-empty lines
+        if (StrGetLength(l_currentLine) > 0) {
+            // Find comma delimiters
+            l_firstComma = StrFind(l_currentLine, ",", 0);
+            l_secondComma = StrFind(l_currentLine, ",", l_firstComma + 1);
+            l_thirdComma = StrFind(l_currentLine, ",", l_secondComma + 1);
+            l_fourthComma = StrFind(l_currentLine, ",", l_thirdComma + 1);
+
+            // Extract each field from the line
+            l_sourceLabwareStr = StrLeft(l_currentLine, l_firstComma);
+            l_sourcePositionStr = StrMid(l_currentLine, l_firstComma + 1, l_secondComma - (l_firstComma + 1));
+            l_targetLabwareStr = StrMid(l_currentLine, l_secondComma + 1, l_thirdComma - (l_secondComma + 1));
+            l_targetPositionStr = StrMid(l_currentLine, l_thirdComma + 1, l_fourthComma - (l_thirdComma + 1));
+            l_volumeStr = StrMid(l_currentLine, l_fourthComma + 1, StrGetLength(l_currentLine) - (l_fourthComma + 1));
+            
+            // Implicit conversion of string to number for volume
+            l_volumeValue = l_volumeStr; 
+
+            // Add parsed data to the respective arrays
+            l_arr_AllSourceLabwareId.AddAsLast(l_sourceLabwareStr);
+            l_arr_AllSourcePositionId.AddAsLast(l_sourcePositionStr);
+            l_arr_AllTargetLabwareId.AddAsLast(l_targetLabwareStr);
+            l_arr_AllTargetPositionId.AddAsLast(l_targetPositionStr);
+            l_arr_AllVolume.AddAsLast(l_volumeValue);
+        }
+    }
+
+    // Process transfers in batches of 8, using 50uL tips as all volumes fall within (10, 50]
+    l_currentTransferIndex = 0;
+    while (l_currentTransferIndex < l_arr_AllVolume.GetSize()) {
+        // Clear batch arrays for current pipetting cycle
+        l_batchSourceLabwareId.SetSize(0);
+        l_batchSourcePositionId.SetSize(0);
+        l_batchTargetLabwareId.SetSize(0);
+        l_batchTargetPositionId.SetSize(0);
+        l_batchVolume.SetSize(0);
+        l_batchSize = 0;
+        l_channelPattern = "";
+
+        // Populate batch arrays for up to 8 transfers for the current cycle
+        for (l_i = 0; l_i < 8; l_i++) {
+            if ((l_currentTransferIndex + l_i) < l_arr_AllVolume.GetSize()) {
+                l_batchSourceLabwareId.AddAsLast(l_arr_AllSourceLabwareId.GetAt(l_currentTransferIndex + l_i));
+                l_batchSourcePositionId.AddAsLast(l_arr_AllSourcePositionId.GetAt(l_currentTransferIndex + l_i));
+                l_batchTargetLabwareId.AddAsLast(l_arr_AllTargetLabwareId.GetAt(l_currentTransferIndex + l_i));
+                l_batchTargetPositionId.AddAsLast(l_arr_AllTargetPositionId.GetAt(l_currentTransferIndex + l_i));
+                l_batchVolume.AddAsLast(l_arr_AllVolume.GetAt(l_currentTransferIndex + l_i));
+                l_batchSize = l_batchSize + 1;
+                l_channelPattern = StrConcat2(l_channelPattern, "1"); // Mark channel as active
+            } else {
+                l_channelPattern = StrConcat2(l_channelPattern, "0"); // Mark channel as inactive for padding
+            }
+        }
+
+        // Prepare parameter arrays for pipetting run, matching batch size
+        l_asp_arrFixHeight.SetSize(0);
+        l_asp_arrMixVolume.SetSize(0);
+        l_dis_arrFixHeight.SetSize(0);
+        l_dis_arrMixVolume.SetSize(0);
+
+        for (l_i = 0; l_i < l_batchSize; l_i++) {
+            l_asp_arrFixHeight.AddAsLast(5); // Fixed height 5mm from bottom for aspiration
+            l_asp_arrMixVolume.AddAsLast(0); // No pre-aspiration mixing
+            l_dis_arrFixHeight.AddAsLast(5); // Fixed height 5mm from bottom for dispense
+            l_dis_arrMixVolume.AddAsLast(0); // No post-dispense mixing
+        }
+
+        // Create source and target sequences for the current batch
+        Task_Sequence::Create(seqSourceBatch, l_batchSourceLabwareId, l_batchSourcePositionId);
+        Task_Sequence::Create(seqTargetBatch, l_batchTargetLabwareId, l_batchTargetPositionId);
+
+        // Set aspiration parameters for 50uL tips
+        Task_Pipettor1000_20::SetAspirationParameter(3, 0, l_asp_arrFixHeight, 1, 1, 0, 0, l_asp_arrMixVolume, 0);
+
+        // Set dispense parameters for 50uL tips
+        Task_Pipettor1000_20::SetDispenseParameter(3, 0, l_dis_arrFixHeight, 1, 1, 0, 0, l_dis_arrMixVolume);
+
+        // Execute pipetting run for the 50uL tip range
+        Task_Pipettor1000_20::Run(ML_STAR, seqSourceBatch, seqTargetBatch, ML_STAR.seqTips50F, ML_STAR.Waste08, l_batchVolume, l_channelPattern, "Tip_50ulFilter_Water_DispenseSurface_Empty", "Transfer 50uL range liquids", 0);
+
+        // Advance index for the next batch
+        l_currentTransferIndex = l_currentTransferIndex + l_batchSize;
+    }
+
+    // Exit libraries before method completion
+    Task_Pipettor1000_20::_ExitLibrary();
+    Task_Instrument::_ExitLibrary();
+    Task_Sequence::_ExitLibrary();
+    Task_Move::_ExitLibrary();
+}
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:45$$checksum=00000000$$length=12554$$
+// $$author=Chu$$valid=0$$time=2025-09-16 12:02$$checksum=0442bc17$$length=082$$

@@ -1,0 +1,155 @@
+// --- Submethod Forward Declarations ---
+private function GroupTransfersByVolume(
+    variable & i_RawSourceLabwareId[], variable & i_RawSourcePositionId[],
+    variable & i_RawTargetLabwareId[], variable & i_RawTargetPositionId[],
+    variable & i_RawVolume[],
+    variable & o_arr10uL_SourceLabwareId[], variable & o_arr10uL_SourcePositionId[],
+    variable & o_arr10uL_TargetLabwareId[], variable & o_arr10uL_TargetPositionId[],
+    variable & o_arr10uL_Volume[],
+    variable & o_arr50uL_SourceLabwareId[], variable & o_arr50uL_SourcePositionId[],
+    variable & o_arr50uL_TargetLabwareId[], variable & o_arr50uL_TargetPositionId[],
+    variable & o_arr50uL_Volume[],
+    variable & o_arr300uL_SourceLabwareId[], variable & o_arr300uL_SourcePositionId[],
+    variable & o_arr300uL_TargetLabwareId[], variable & o_arr300uL_TargetPositionId[],
+    variable & o_arr300uL_Volume[],
+    variable & o_arr1000uL_SourceLabwareId[], variable & o_arr1000uL_SourcePositionId[],
+    variable & o_arr1000uL_TargetLabwareId[], variable & o_arr1000uL_TargetPositionId[],
+    variable & o_arr1000uL_Volume[]
+) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // _ExitLibrary() MUST NOT be called here.
+}
+
+/**
+ * @brief Categorizes raw transfer data into volume-specific groups.
+ * @param i_RawSourceLabwareId[] Input array of source labware IDs.
+ * @param i_RawSourcePositionId[] Input array of source position IDs.
+ * @param i_RawTargetLabwareId[] Input array of target labware IDs.
+ * @param i_RawTargetPositionId[] Input array of target position IDs.
+ * @param i_RawVolume[] Input array of transfer volumes.
+ * @param o_arr10uL_SourceLabwareId[] Output array for 10uL group source labware IDs.
+ * @param o_arr10uL_SourcePositionId[] Output array for 10uL group source position IDs.
+ * @param o_arr10uL_TargetLabwareId[] Output array for 10uL group target labware IDs.
+ * @param o_arr10uL_TargetPositionId[] Output array for 10uL group target position IDs.
+ * @param o_arr10uL_Volume[] Output array for 10uL group volumes.
+ * @param o_arr50uL_SourceLabwareId[] Output array for 50uL group source labware IDs.
+ * @param o_arr50uL_SourcePositionId[] Output array for 50uL group source position IDs.
+ * @param o_arr50uL_TargetLabwareId[] Output array for 50uL group target labware IDs.
+ * @param o_arr50uL_TargetPositionId[] Output array for 50uL group target position IDs.
+ * @param o_arr50uL_Volume[] Output array for 50uL group volumes.
+ * @param o_arr300uL_SourceLabwareId[] Output array for 300uL group source labware IDs.
+ * @param o_arr300uL_SourcePositionId[] Output array for 300uL group source position IDs.
+ * @param o_arr300uL_TargetLabwareId[] Output array for 300uL group target labware IDs.
+ * @param o_arr300uL_TargetPositionId[] Output array for 300uL group target position IDs.
+ * @param o_arr300uL_Volume[] Output array for 300uL group volumes.
+ * @param o_arr1000uL_SourceLabwareId[] Output array for 1000uL group source labware IDs.
+ * @param o_arr1000uL_SourcePositionId[] Output array for 1000uL group source position IDs.
+ * @param o_arr1000uL_TargetLabwareId[] Output array for 1000uL group target labware IDs.
+ * @param o_arr1000uL_TargetPositionId[] Output array for 1000uL group target position IDs.
+ * @param o_arr1000uL_Volume[] Output array for 1000uL group volumes.
+ */
+private function GroupTransfersByVolume(
+    variable & i_RawSourceLabwareId[], variable & i_RawSourcePositionId[],
+    variable & i_RawTargetLabwareId[], variable & i_RawTargetPositionId[],
+    variable & i_RawVolume[],
+    variable & o_arr10uL_SourceLabwareId[], variable & o_arr10uL_SourcePositionId[],
+    variable & o_arr10uL_TargetLabwareId[], variable & o_arr10uL_TargetPositionId[],
+    variable & o_arr10uL_Volume[],
+    variable & o_arr50uL_SourceLabwareId[], variable & o_arr50uL_SourcePositionId[],
+    variable & o_arr50uL_TargetLabwareId[], variable & o_arr50uL_TargetPositionId[],
+    variable & o_arr50uL_Volume[],
+    variable & o_arr300uL_SourceLabwareId[], variable & o_arr300uL_SourcePositionId[],
+    variable & o_arr300uL_TargetLabwareId[], variable & o_arr300uL_TargetPositionId[],
+    variable & o_arr300uL_Volume[],
+    variable & o_arr1000uL_SourceLabwareId[], variable & o_arr1000uL_SourcePositionId[],
+    variable & o_arr1000uL_TargetLabwareId[], variable & o_arr1000uL_TargetPositionId[],
+    variable & o_arr1000uL_Volume[]
+) void {
+    private variable l_loopIndex;
+    private variable l_currentVolume;
+    private variable l_rawListSize;
+
+    // Clear output arrays before populating
+    o_arr10uL_SourceLabwareId.SetSize(0);
+    o_arr10uL_SourcePositionId.SetSize(0);
+    o_arr10uL_TargetLabwareId.SetSize(0);
+    o_arr10uL_TargetPositionId.SetSize(0);
+    o_arr10uL_Volume.SetSize(0);
+
+    o_arr50uL_SourceLabwareId.SetSize(0);
+    o_arr50uL_SourcePositionId.SetSize(0);
+    o_arr50uL_TargetLabwareId.SetSize(0);
+    o_arr50uL_TargetPositionId.SetSize(0);
+    o_arr50uL_Volume.SetSize(0);
+
+    o_arr300uL_SourceLabwareId.SetSize(0);
+    o_arr300uL_SourcePositionId.SetSize(0);
+    o_arr300uL_TargetLabwareId.SetSize(0);
+    o_arr300uL_TargetPositionId.SetSize(0);
+    o_arr300uL_Volume.SetSize(0);
+
+    o_arr1000uL_SourceLabwareId.SetSize(0);
+    o_arr1000uL_SourcePositionId.SetSize(0);
+    o_arr1000uL_TargetLabwareId.SetSize(0);
+    o_arr1000uL_TargetPositionId.SetSize(0);
+    o_arr1000uL_Volume.SetSize(0);
+
+    l_rawListSize = i_RawVolume.GetSize();
+
+    for (l_loopIndex = 0; l_loopIndex < l_rawListSize; l_loopIndex++) {
+        l_currentVolume = i_RawVolume.GetAt(l_loopIndex);
+
+        // Check for 10 uL tip range (0, 10]
+        if (l_currentVolume > 0) {
+            if (l_currentVolume <= 10) {
+                o_arr10uL_SourceLabwareId.AddAsLast(i_RawSourceLabwareId.GetAt(l_loopIndex));
+                o_arr10uL_SourcePositionId.AddAsLast(i_RawSourcePositionId.GetAt(l_loopIndex));
+                o_arr10uL_TargetLabwareId.AddAsLast(i_RawTargetLabwareId.GetAt(l_loopIndex));
+                o_arr10uL_TargetPositionId.AddAsLast(i_RawTargetPositionId.GetAt(l_loopIndex));
+                o_arr10uL_Volume.AddAsLast(l_currentVolume);
+            }
+        }
+
+        // Check for 50 uL tip range (10, 50]
+        if (l_currentVolume > 10) {
+            if (l_currentVolume <= 50) {
+                o_arr50uL_SourceLabwareId.AddAsLast(i_RawSourceLabwareId.GetAt(l_loopIndex));
+                o_arr50uL_SourcePositionId.AddAsLast(i_RawSourcePositionId.GetAt(l_loopIndex));
+                o_arr50uL_TargetLabwareId.AddAsLast(i_RawTargetLabwareId.GetAt(l_loopIndex));
+                o_arr50uL_TargetPositionId.AddAsLast(i_RawTargetPositionId.GetAt(l_loopIndex));
+                o_arr50uL_Volume.AddAsLast(l_currentVolume);
+            }
+        }
+
+        // Check for 300 uL tip range (50, 300]
+        if (l_currentVolume > 50) {
+            if (l_currentVolume <= 300) {
+                o_arr300uL_SourceLabwareId.AddAsLast(i_RawSourceLabwareId.GetAt(l_loopIndex));
+                o_arr300uL_SourcePositionId.AddAsLast(i_RawSourcePositionId.GetAt(l_loopIndex));
+                o_arr300uL_TargetLabwareId.AddAsLast(i_RawTargetLabwareId.GetAt(l_loopIndex));
+                o_arr300uL_TargetPositionId.AddAsLast(i_RawTargetPositionId.GetAt(l_loopIndex));
+                o_arr300uL_Volume.AddAsLast(l_currentVolume);
+            }
+        }
+
+        // Check for 1000 uL tip range (300, 1000]
+        if (l_currentVolume > 300) {
+            if (l_currentVolume <= 1000) {
+                o_arr1000uL_SourceLabwareId.AddAsLast(i_RawSourceLabwareId.GetAt(l_loopIndex));
+                o_arr1000uL_SourcePositionId.AddAsLast(i_RawSourcePositionId.GetAt(l_loopIndex));
+                o_arr1000uL_TargetLabwareId.AddAsLast(i_RawTargetLabwareId.GetAt(l_loopIndex));
+                o_arr1000uL_TargetPositionId.AddAsLast(i_RawTargetPositionId.GetAt(l_loopIndex));
+                o_arr1000uL_Volume.AddAsLast(l_currentVolume);
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:40$$checksum=00000000$$length=8071$$

@@ -1,0 +1,89 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function FilterTransfersByVolume(
+    variable i_minVolume,
+    variable i_maxVolume,
+    variable & i_arrMasterVolumes[],
+    variable & i_arrMasterSourceLabwareIds[],
+    variable & i_arrMasterSourcePositionIds[],
+    variable & i_arrMasterTargetLabwareIds[],
+    variable & i_arrMasterTargetPositionIds[],
+    variable & o_arrFilteredVolumes[],
+    variable & o_arrFilteredSourceLabwareIds[],
+    variable & o_arrFilteredSourcePositionIds[],
+    variable & o_arrFilteredTargetLabwareIds[],
+    variable & o_arrFilteredTargetPositionIds[]
+) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // Task_Pipettor1000_20::_ExitLibrary() MUST NOT be called here as per Rule 18.
+}
+
+/**
+ * @brief Filters a master list of transfers by a specified volume range.
+ * @param i_minVolume The minimum volume for filtering (exclusive).
+ * @param i_maxVolume The maximum volume for filtering (inclusive).
+ * @param i_arrMasterVolumes[] Master array of all transfer volumes.
+ * @param i_arrMasterSourceLabwareIds[] Master array of all source labware IDs.
+ * @param i_arrMasterSourcePositionIds[] Master array of all source position IDs.
+ * @param i_arrMasterTargetLabwareIds[] Master array of all target labware IDs.
+ * @param i_arrMasterTargetPositionIds[] Master array of all target position IDs.
+ * @param o_arrFilteredVolumes[] Output array for filtered transfer volumes.
+ * @param o_arrFilteredSourceLabwareIds[] Output array for filtered source labware IDs.
+ * @param o_arrFilteredSourcePositionIds[] Output array for filtered source position IDs.
+ * @param o_arrFilteredTargetLabwareIds[] Output array for filtered target labware IDs.
+ * @param o_arrFilteredTargetPositionIds[] Output array for filtered target position IDs.
+ */
+private function FilterTransfersByVolume(
+    variable i_minVolume,
+    variable i_maxVolume,
+    variable & i_arrMasterVolumes[],
+    variable & i_arrMasterSourceLabwareIds[],
+    variable & i_arrMasterSourcePositionIds[],
+    variable & i_arrMasterTargetLabwareIds[],
+    variable & i_arrMasterTargetPositionIds[],
+    variable & o_arrFilteredVolumes[],
+    variable & o_arrFilteredSourceLabwareIds[],
+    variable & o_arrFilteredSourcePositionIds[],
+    variable & o_arrFilteredTargetLabwareIds[],
+    variable & o_arrFilteredTargetPositionIds[]
+) void {
+    // Local variables
+    private variable l_i;
+    private variable l_currentVolume;
+
+    // Clear output arrays before populating (Rule 23)
+    o_arrFilteredVolumes.SetSize(0);
+    o_arrFilteredSourceLabwareIds.SetSize(0);
+    o_arrFilteredSourcePositionIds.SetSize(0);
+    o_arrFilteredTargetLabwareIds.SetSize(0);
+    o_arrFilteredTargetPositionIds.SetSize(0);
+
+    // Iterate through master arrays and filter transfers
+    for (l_i = 0; l_i < i_arrMasterVolumes.GetSize(); l_i++) {
+        l_currentVolume = i_arrMasterVolumes.GetAt(l_i);
+
+        // Check if the current volume is within the specified range (exclusive min, inclusive max)
+        // Using nested if statements for logical AND (Rule 11)
+        if (l_currentVolume > i_minVolume) {
+            if (l_currentVolume <= i_maxVolume) {
+                // Add the transfer details to the filtered output arrays
+                o_arrFilteredVolumes.AddAsLast(l_currentVolume);
+                o_arrFilteredSourceLabwareIds.AddAsLast(i_arrMasterSourceLabwareIds.GetAt(l_i));
+                o_arrFilteredSourcePositionIds.AddAsLast(i_arrMasterSourcePositionIds.GetAt(l_i));
+                o_arrFilteredTargetLabwareIds.AddAsLast(i_arrMasterTargetLabwareIds.GetAt(l_i));
+                o_arrFilteredTargetPositionIds.AddAsLast(i_arrMasterTargetPositionIds.GetAt(l_i));
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:58$$checksum=00000000$$length=3997$$

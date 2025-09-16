@@ -1,0 +1,34 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function _CreateAndPadArrays(variable i_Length, variable & o_ArrFixHeight[], variable & o_ArrMixVolume[]) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Creates and pads two array parameters (e.g., for FixHeight and MixVolume) with zeros
+ *        to match a specified length.
+ * @param i_Length The desired size for the output arrays.
+ * @param o_ArrFixHeight[] An output array to be populated with zeros (for fixed heights).
+ * @param o_ArrMixVolume[] An output array to be populated with zeros (for mix volumes).
+ */
+private function _CreateAndPadArrays(variable i_Length, variable & o_ArrFixHeight[], variable & o_ArrMixVolume[]) void {
+    private variable l_idx;
+    o_ArrFixHeight.SetSize(0);
+    o_ArrMixVolume.SetSize(0);
+
+    for (l_idx = 0; l_idx < i_Length; l_idx++) {
+        o_ArrFixHeight.AddAsLast(0);
+        o_ArrMixVolume.AddAsLast(0);
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 08:39$$checksum=00000000$$length=1230$$

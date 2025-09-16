@@ -1,0 +1,19 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ * This method is intended for cleanup procedures in the event of a script error or user abort.
+ */
+function OnAbort() void {
+    // Add any necessary cleanup logic here.
+    // For example, if there were any labware moved, they could be returned to their
+    // original positions or placed in a safe location.
+    // Important: _ExitLibrary() calls should NOT be placed in OnAbort().
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:51$$checksum=00000000$$length=694$$

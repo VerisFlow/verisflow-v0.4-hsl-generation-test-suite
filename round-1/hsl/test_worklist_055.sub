@@ -1,0 +1,283 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function PopulateWorklistArrays() void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Populates global arrays with worklist data, categorized by volume range.
+ */
+private function PopulateWorklistArrays() void {
+    // Clear all global arrays before populating
+    t_sourceLabwareId_10.SetSize(0);
+    t_sourcePositionId_10.SetSize(0);
+    t_targetLabwareId_10.SetSize(0);
+    t_targetPositionId_10.SetSize(0);
+    t_volume_10.SetSize(0);
+
+    t_sourceLabwareId_50.SetSize(0);
+    t_sourcePositionId_50.SetSize(0);
+    t_targetLabwareId_50.SetSize(0);
+    t_targetPositionId_50.SetSize(0);
+    t_volume_50.SetSize(0);
+
+    t_sourceLabwareId_300.SetSize(0);
+    t_sourcePositionId_300.SetSize(0);
+    t_targetLabwareId_300.SetSize(0);
+    t_targetPositionId_300.SetSize(0);
+    t_volume_300.SetSize(0);
+
+    t_sourceLabwareId_1000.SetSize(0);
+    t_sourcePositionId_1000.SetSize(0);
+    t_targetLabwareId_1000.SetSize(0);
+    t_targetPositionId_1000.SetSize(0);
+    t_volume_1000.SetSize(0);
+
+    // Hardcoded worklist data population
+    // 50 uL Group (volumes > 10 and <= 50)
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("F2");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("F8");
+    t_volume_50.AddAsLast(26.81);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("B4");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("B10");
+    t_volume_50.AddAsLast(30.12);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("H3");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("H9");
+    t_volume_50.AddAsLast(33.43);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("H4");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("H10");
+    t_volume_50.AddAsLast(36.74);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("C1");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("C7");
+    t_volume_50.AddAsLast(40.05);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("B6");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("B12");
+    t_volume_50.AddAsLast(43.36);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("G3");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("G9");
+    t_volume_50.AddAsLast(46.67);
+
+    t_sourceLabwareId_50.AddAsLast("Plate_4");
+    t_sourcePositionId_50.AddAsLast("A3");
+    t_targetLabwareId_50.AddAsLast("Plate_10");
+    t_targetPositionId_50.AddAsLast("A9");
+    t_volume_50.AddAsLast(49.98);
+
+    // 300 uL Group (volumes > 50 and <= 300)
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("C2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("C8");
+    t_volume_300.AddAsLast(53.29);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("H2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("H8");
+    t_volume_300.AddAsLast(56.60);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("E3");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("E9");
+    t_volume_300.AddAsLast(59.91);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("D1");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("D7");
+    t_volume_300.AddAsLast(63.22);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("G2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("G8");
+    t_volume_300.AddAsLast(66.53);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("B2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("B8");
+    t_volume_300.AddAsLast(69.84);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("E1");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("E7");
+    t_volume_300.AddAsLast(73.15);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("D5");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("D11");
+    t_volume_300.AddAsLast(76.46);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("G1");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("G7");
+    t_volume_300.AddAsLast(79.77);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("E4");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("E10");
+    t_volume_300.AddAsLast(83.08);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("C5");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("C11");
+    t_volume_300.AddAsLast(86.39);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("C6");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("C12");
+    t_volume_300.AddAsLast(89.70);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("G4");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("G10");
+    t_volume_300.AddAsLast(93.01);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("D6");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("D12");
+    t_volume_300.AddAsLast(96.32);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("A2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("A8");
+    t_volume_300.AddAsLast(99.63);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("A4");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("A10");
+    t_volume_300.AddAsLast(102.94);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("F5");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("F11");
+    t_volume_300.AddAsLast(106.25);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("D2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("D8");
+    t_volume_300.AddAsLast(109.56);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("E2");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("E8");
+    t_volume_300.AddAsLast(112.87);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("G6");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("G12");
+    t_volume_300.AddAsLast(116.18);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("D3");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("D9");
+    t_volume_300.AddAsLast(119.49);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("B5");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("B11");
+    t_volume_300.AddAsLast(122.80);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("F6");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("F12");
+    t_volume_300.AddAsLast(126.11);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("G5");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("G11");
+    t_volume_300.AddAsLast(129.42);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("H1");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("H7");
+    t_volume_300.AddAsLast(132.73);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("F4");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("F10");
+    t_volume_300.AddAsLast(136.04);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("F3");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("F9");
+    t_volume_300.AddAsLast(139.35);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("B3");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("B9");
+    t_volume_300.AddAsLast(142.66);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("A6");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("A12");
+    t_volume_300.AddAsLast(145.97);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("A1");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("A7");
+    t_volume_300.AddAsLast(149.28);
+
+    t_sourceLabwareId_300.AddAsLast("Plate_4");
+    t_sourcePositionId_300.AddAsLast("B1");
+    t_targetLabwareId_300.AddAsLast("Plate_10");
+    t_targetPositionId_300.AddAsLast("B7");
+    t_volume_300.AddAsLast(152.59);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:12$$checksum=00000000$$length=10099$$

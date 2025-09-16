@@ -1,0 +1,26 @@
+// --- Submethod Forward Declarations ---
+private function PadParameterArray(variable &o_array[], variable i_size) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Pads a given array with zero values to a specified size.
+ * @param o_array The array to be padded (passed by reference).
+ * @param i_size The desired size for the array.
+ */
+private function PadParameterArray(variable &o_array[], variable i_size) void {
+    private variable l_index;
+    o_array.SetSize(0); // Clear array first
+    for (l_index = 0; l_index < i_size; l_index++) {
+        o_array.AddAsLast(0); // Add placeholder value
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:53$$checksum=00000000$$length=792$$

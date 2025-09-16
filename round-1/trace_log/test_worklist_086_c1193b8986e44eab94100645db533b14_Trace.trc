@@ -1,0 +1,236 @@
+2025-09-16 12:05:18> SYSTEM : Analyze method - start; Method file C:\Users\Chu\Downloads\test_worklist_086.hsl
+2025-09-16 12:05:20> Microlab® STAR : Communication - progress; Connection to instrument is created.
+2025-09-16 12:05:21> SYSTEM : Analyze method - complete; 
+2025-09-16 12:05:24> SYSTEM : Start method - start; 
+2025-09-16 12:05:24> SYSTEM : Start method - progress; User name: Chu
+2025-09-16 12:05:24> SYSTEM : Start method - progress; Phoenix software version: 4.5.0.7977
+2025-09-16 12:05:25> SYSTEM : Start method - progress; Database version: Standard
+2025-09-16 12:05:25> SYSTEM : Start method - progress; Sample tracking: Off
+2025-09-16 12:05:25> SYSTEM : Start method - progress; Vector Database: On
+2025-09-16 12:05:25> SYSTEM : Start method - progress; Vector Database connection: Database 'HamiltonVectorDB' on Microsoft SQL Server 'LOCALHOST\HAMILTON' with trusted connection
+2025-09-16 12:05:25> Microlab® STAR : Start method command - start;
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Microlab® STAR software version: 4.5.0.5217
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Serial number of Instrument: 0000
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of main module: 0.0X 2002-05-08
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of 1000µl channels: 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08, 0.0X 2002-05-08
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of 5ml channels: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of labware handling channels: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of X drive: 0.0X 2002-05-08
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of auto load: 0.0X 2002-05-08
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of iSWAP: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of washer 1: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of washer 2: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of temperature-controlled carrier 1: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of temperature-controlled carrier 2: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of CO-RE 96 Head: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of pump station 1: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of pump station 2: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of pump station 3: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of nano dispenser: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of nano dispenser pressure unit: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of CO-RE 384 Head: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of tube gripper: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of camera channel: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of gel card gripper: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of punch card gripper: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of puncher module: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 1 module 1: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 1 module 2: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 2 module 1: not installed
+2025-09-16 12:05:25> Microlab® STAR : Start method command - progress; Firmware version of twister decapper station 2 module 2: not installed
+2025-09-16 12:05:27> Microlab® STAR : Start method command - complete;
+2025-09-16 12:05:27> SYSTEM : Start method - complete; 
+2025-09-16 12:05:27> SYSTEM : Execute method - start; Method file C:\Users\Chu\Downloads\test_worklist_086.hsl
+2025-09-16 12:05:27> USER : Trace - complete; Is Simulation Mode? true
+2025-09-16 12:05:27> Microlab® STAR : Initialize (Single Step) - start;
+2025-09-16 12:05:28> Microlab® STAR : Initialize (Single Step) - complete;  > channel 1: Waste,  > channel 2: Waste,  > channel 3: Waste,  > channel 4: Waste,  > channel 5: Waste,  > channel 6: Waste,  > channel 7: Waste,  > channel 8: Waste, 
+2025-09-16 12:05:28> TRACELEVEL : Trace_06 - complete; Step Name: Transfer 10uL volume batch. Liquid Class: LowVolumeFilter_Water_DispenseSurface. Channel Pattern11000000
+2025-09-16 12:05:28> TRACELEVEL : TraceArrayHorizontally - complete; Pipette Volume [1]: 5.99, [2]: 8.7
+2025-09-16 12:05:28> TRACELEVEL : Trace_08 - complete; Aspiration - SequenceCounting: 1. Aspiration - AspirationMode: 0. Aspiration - cLLD: 4. Aspiration - Submerge: 2
+2025-09-16 12:05:28> TRACELEVEL : Trace_08 - complete; Aspiration - RetractDistance: 3. Aspiration - LiquidFollowing: 1. Aspiration - MixingCycles: 0. Aspiration - MixPosition: 0
+2025-09-16 12:05:28> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Mixing Volume [1]: 0, [2]: 0
+2025-09-16 12:05:28> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Fix Height [1]: 0, [2]: 0
+2025-09-16 12:05:28> TRACELEVEL : Trace_08 - complete; Dispense - SequenceCounting: 1. Dispense - cLLD: 4. Dispense - Submerge: 2
+2025-09-16 12:05:28> TRACELEVEL : Trace_08 - complete; Dispense - RetractDistance: 3. Dispense - LiquidFollowing: 1. Dispense - MixingCycles: 0. Dispense - MixPosition: 0
+2025-09-16 12:05:28> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Mixing Volume [1]: 0, [2]: 0
+2025-09-16 12:05:28> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Fix Height [1]: 0, [2]: 0
+2025-09-16 12:05:28> TRACELEVEL : TraceArrayHorizontally - complete; arrChannelPattern [1]: 1, [2]: 1, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - start;
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - complete;  > channel 1: Tip10F_01, 1 > channel 2: Tip10F_01, 2
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - start;
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - complete;  > channel 1: Plate_6, B2, 5.99 uL > channel 2: Plate_6, H4, 8.7 uL
+2025-09-16 12:05:28> USER : Trace - complete; 0[01,00,00,0,6.0,Plate_6,B2[02,00,00,0,8.7,Plate_6,H4[03,00,00,0,,,[04,00,00,0,,,[05,00,00,0,,,[06,00,00,0,,,[07,00,00,0,,,[08,00,00,0,,,
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '2' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '1') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:28> Microlab® STAR : 1000ul Channel Dispense (Single Step) - start;
+2025-09-16 12:05:29> Microlab® STAR : 1000ul Channel Dispense (Single Step) - complete;  > channel 1: Plate_1, B8, 5.99 uL > channel 2: Plate_1, H10, 8.7 uL
+2025-09-16 12:05:29> USER : Trace - complete; 0[01,00,00,0,6.0,Plate_1,B8[02,00,00,0,8.7,Plate_1,H10[03,00,00,0,,,[04,00,00,0,,,[05,00,00,0,,,[06,00,00,0,,,[07,00,00,0,,,[08,00,00,0,,,
+2025-09-16 12:05:29> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - start;
+2025-09-16 12:05:29> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - complete;  > channel 1: Waste, 1 > channel 2: Waste, 3
+2025-09-16 12:05:29> TRACELEVEL : Trace_06 - complete; Step Name: Transfer 50uL volume batch. Liquid Class: Tip_50ulFilter_Water_DispenseSurface_Empty. Channel Pattern11111111
+2025-09-16 12:05:29> TRACELEVEL : TraceArrayHorizontally - complete; Pipette Volume [1]: 11.41, [2]: 14.12, [3]: 16.83, [4]: 19.54, [5]: 22.25, [6]: 24.96, [7]: 27.67, [8]: 30.38
+2025-09-16 12:05:29> TRACELEVEL : Trace_08 - complete; Aspiration - SequenceCounting: 1. Aspiration - AspirationMode: 0. Aspiration - cLLD: 4. Aspiration - Submerge: 2
+2025-09-16 12:05:29> TRACELEVEL : Trace_08 - complete; Aspiration - RetractDistance: 3. Aspiration - LiquidFollowing: 1. Aspiration - MixingCycles: 0. Aspiration - MixPosition: 0
+2025-09-16 12:05:29> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:29> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:29> TRACELEVEL : Trace_08 - complete; Dispense - SequenceCounting: 1. Dispense - cLLD: 4. Dispense - Submerge: 2
+2025-09-16 12:05:29> TRACELEVEL : Trace_08 - complete; Dispense - RetractDistance: 3. Dispense - LiquidFollowing: 1. Dispense - MixingCycles: 0. Dispense - MixPosition: 0
+2025-09-16 12:05:29> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:29> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:29> TRACELEVEL : TraceArrayHorizontally - complete; arrChannelPattern [1]: 1, [2]: 1, [3]: 1, [4]: 1, [5]: 1, [6]: 1, [7]: 1, [8]: 1
+2025-09-16 12:05:29> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - start;
+2025-09-16 12:05:29> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - complete;  > channel 1: Tip50F_01, 1 > channel 2: Tip50F_01, 2 > channel 3: Tip50F_01, 3 > channel 4: Tip50F_01, 4 > channel 5: Tip50F_01, 5 > channel 6: Tip50F_01, 6 > channel 7: Tip50F_01, 7 > channel 8: Tip50F_01, 8
+2025-09-16 12:05:29> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - start;
+2025-09-16 12:05:30> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - complete;  > channel 1: Plate_6, B3, 11.41 uL > channel 2: Plate_6, F1, 14.12 uL > channel 3: Plate_6, B5, 16.83 uL > channel 4: Plate_6, H2, 19.54 uL > channel 5: Plate_6, G2, 22.25 uL > channel 6: Plate_6, H1, 24.96 uL > channel 7: Plate_6, H3, 27.67 uL > channel 8: Plate_6, D6, 30.38 uL
+2025-09-16 12:05:30> USER : Trace - complete; 0[01,00,00,0,11.4,Plate_6,B3[02,00,00,0,14.1,Plate_6,F1[03,00,00,0,16.8,Plate_6,B5[04,00,00,0,19.5,Plate_6,H2[05,00,00,0,22.3,Plate_6,G2[06,00,00,0,25.0,Plate_6,H1[07,00,00,0,27.7,Plate_6,H3[08,00,00,0,30.4,Plate_6,D6
+2025-09-16 12:05:30> Microlab® STAR : 1000ul Channel Dispense (Single Step) - start;
+2025-09-16 12:05:30> Microlab® STAR : 1000ul Channel Dispense (Single Step) - complete;  > channel 1: Plate_1, B9, 11.41 uL > channel 2: Plate_1, F7, 14.12 uL > channel 3: Plate_1, B11, 16.83 uL > channel 4: Plate_1, H8, 19.54 uL > channel 5: Plate_1, G8, 22.25 uL > channel 6: Plate_1, H7, 24.96 uL > channel 7: Plate_1, H9, 27.67 uL > channel 8: Plate_1, D12, 30.38 uL
+2025-09-16 12:05:30> USER : Trace - complete; 0[01,00,00,0,11.4,Plate_1,B9[02,00,00,0,14.1,Plate_1,F7[03,00,00,0,16.8,Plate_1,B11[04,00,00,0,19.5,Plate_1,H8[05,00,00,0,22.3,Plate_1,G8[06,00,00,0,25.0,Plate_1,H7[07,00,00,0,27.7,Plate_1,H9[08,00,00,0,30.4,Plate_1,D12
+2025-09-16 12:05:30> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - start;
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - complete;  > channel 1: Waste, 1 > channel 2: Waste, 3 > channel 3: Waste, 5 > channel 4: Waste, 7 > channel 5: Waste, 10 > channel 6: Waste, 12 > channel 7: Waste, 14 > channel 8: Waste, 16
+2025-09-16 12:05:31> TRACELEVEL : Trace_06 - complete; Step Name: Transfer 50uL volume batch. Liquid Class: Tip_50ulFilter_Water_DispenseSurface_Empty. Channel Pattern11111110
+2025-09-16 12:05:31> TRACELEVEL : TraceArrayHorizontally - complete; Pipette Volume [1]: 33.09, [2]: 35.8, [3]: 38.51, [4]: 41.22, [5]: 43.93, [6]: 46.64, [7]: 49.35
+2025-09-16 12:05:31> TRACELEVEL : Trace_08 - complete; Aspiration - SequenceCounting: 1. Aspiration - AspirationMode: 0. Aspiration - cLLD: 4. Aspiration - Submerge: 2
+2025-09-16 12:05:31> TRACELEVEL : Trace_08 - complete; Aspiration - RetractDistance: 3. Aspiration - LiquidFollowing: 1. Aspiration - MixingCycles: 0. Aspiration - MixPosition: 0
+2025-09-16 12:05:31> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0
+2025-09-16 12:05:31> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0
+2025-09-16 12:05:31> TRACELEVEL : Trace_08 - complete; Dispense - SequenceCounting: 1. Dispense - cLLD: 4. Dispense - Submerge: 2
+2025-09-16 12:05:31> TRACELEVEL : Trace_08 - complete; Dispense - RetractDistance: 3. Dispense - LiquidFollowing: 1. Dispense - MixingCycles: 0. Dispense - MixPosition: 0
+2025-09-16 12:05:31> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0
+2025-09-16 12:05:31> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0
+2025-09-16 12:05:31> TRACELEVEL : TraceArrayHorizontally - complete; arrChannelPattern [1]: 1, [2]: 1, [3]: 1, [4]: 1, [5]: 1, [6]: 1, [7]: 1, [8]: 0
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - start;
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - complete;  > channel 1: Tip50F_01, 9 > channel 2: Tip50F_01, 10 > channel 3: Tip50F_01, 11 > channel 4: Tip50F_01, 12 > channel 5: Tip50F_01, 13 > channel 6: Tip50F_01, 14 > channel 7: Tip50F_01, 15
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '7' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '6') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '7' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '6') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '7' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '6') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - start;
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - complete;  > channel 1: Plate_6, B1, 33.09 uL > channel 2: Plate_6, C6, 35.8 uL > channel 3: Plate_6, D2, 38.51 uL > channel 4: Plate_6, G4, 41.22 uL > channel 5: Plate_6, E6, 43.93 uL > channel 6: Plate_6, G6, 46.64 uL > channel 7: Plate_6, A3, 49.35 uL
+2025-09-16 12:05:31> USER : Trace - complete; 0[01,00,00,0,33.1,Plate_6,B1[02,00,00,0,35.8,Plate_6,C6[03,00,00,0,38.5,Plate_6,D2[04,00,00,0,41.2,Plate_6,G4[05,00,00,0,43.9,Plate_6,E6[06,00,00,0,46.6,Plate_6,G6[07,00,00,0,49.4,Plate_6,A3[08,00,00,0,,,
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '7' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '6') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '7' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '6') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '7' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '6') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:31> Microlab® STAR : 1000ul Channel Dispense (Single Step) - start;
+2025-09-16 12:05:32> Microlab® STAR : 1000ul Channel Dispense (Single Step) - complete;  > channel 1: Plate_1, B7, 33.09 uL > channel 2: Plate_1, C12, 35.8 uL > channel 3: Plate_1, D8, 38.51 uL > channel 4: Plate_1, G10, 41.22 uL > channel 5: Plate_1, E12, 43.93 uL > channel 6: Plate_1, G12, 46.64 uL > channel 7: Plate_1, A9, 49.35 uL
+2025-09-16 12:05:32> USER : Trace - complete; 0[01,00,00,0,33.1,Plate_1,B7[02,00,00,0,35.8,Plate_1,C12[03,00,00,0,38.5,Plate_1,D8[04,00,00,0,41.2,Plate_1,G10[05,00,00,0,43.9,Plate_1,E12[06,00,00,0,46.6,Plate_1,G12[07,00,00,0,49.4,Plate_1,A9[08,00,00,0,,,
+2025-09-16 12:05:32> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - start;
+2025-09-16 12:05:32> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - complete;  > channel 1: Waste, 1 > channel 2: Waste, 3 > channel 3: Waste, 5 > channel 4: Waste, 7 > channel 5: Waste, 10 > channel 6: Waste, 12 > channel 7: Waste, 14
+2025-09-16 12:05:32> TRACELEVEL : Trace_06 - complete; Step Name: Transfer 300uL volume batch. Liquid Class: StandardVolumeFilter_Water_DispenseSurface. Channel Pattern11111111
+2025-09-16 12:05:32> TRACELEVEL : TraceArrayHorizontally - complete; Pipette Volume [1]: 52.06, [2]: 54.77, [3]: 57.48, [4]: 60.19, [5]: 62.9, [6]: 65.61, [7]: 68.32, [8]: 71.03
+2025-09-16 12:05:32> TRACELEVEL : Trace_08 - complete; Aspiration - SequenceCounting: 1. Aspiration - AspirationMode: 0. Aspiration - cLLD: 4. Aspiration - Submerge: 2
+2025-09-16 12:05:32> TRACELEVEL : Trace_08 - complete; Aspiration - RetractDistance: 3. Aspiration - LiquidFollowing: 1. Aspiration - MixingCycles: 0. Aspiration - MixPosition: 0
+2025-09-16 12:05:32> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:32> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:32> TRACELEVEL : Trace_08 - complete; Dispense - SequenceCounting: 1. Dispense - cLLD: 4. Dispense - Submerge: 2
+2025-09-16 12:05:32> TRACELEVEL : Trace_08 - complete; Dispense - RetractDistance: 3. Dispense - LiquidFollowing: 1. Dispense - MixingCycles: 0. Dispense - MixPosition: 0
+2025-09-16 12:05:32> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:32> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:32> TRACELEVEL : TraceArrayHorizontally - complete; arrChannelPattern [1]: 1, [2]: 1, [3]: 1, [4]: 1, [5]: 1, [6]: 1, [7]: 1, [8]: 1
+2025-09-16 12:05:32> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - start;
+2025-09-16 12:05:32> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - complete;  > channel 1: Tip300F_01, 1 > channel 2: Tip300F_01, 2 > channel 3: Tip300F_01, 3 > channel 4: Tip300F_01, 4 > channel 5: Tip300F_01, 5 > channel 6: Tip300F_01, 6 > channel 7: Tip300F_01, 7 > channel 8: Tip300F_01, 8
+2025-09-16 12:05:32> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - start;
+2025-09-16 12:05:33> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - complete;  > channel 1: Plate_6, E3, 52.06 uL > channel 2: Plate_6, B6, 54.77 uL > channel 3: Plate_6, E5, 57.48 uL > channel 4: Plate_6, F5, 60.19 uL > channel 5: Plate_6, C4, 62.9 uL > channel 6: Plate_6, C2, 65.61 uL > channel 7: Plate_6, A1, 68.32 uL > channel 8: Plate_6, G1, 71.03 uL
+2025-09-16 12:05:33> USER : Trace - complete; 0[01,00,00,0,52.1,Plate_6,E3[02,00,00,0,54.8,Plate_6,B6[03,00,00,0,57.5,Plate_6,E5[04,00,00,0,60.2,Plate_6,F5[05,00,00,0,62.9,Plate_6,C4[06,00,00,0,65.6,Plate_6,C2[07,00,00,0,68.3,Plate_6,A1[08,00,00,0,71.0,Plate_6,G1
+2025-09-16 12:05:33> Microlab® STAR : 1000ul Channel Dispense (Single Step) - start;
+2025-09-16 12:05:33> Microlab® STAR : 1000ul Channel Dispense (Single Step) - complete;  > channel 1: Plate_1, E9, 52.06 uL > channel 2: Plate_1, B12, 54.77 uL > channel 3: Plate_1, E11, 57.48 uL > channel 4: Plate_1, F11, 60.19 uL > channel 5: Plate_1, C10, 62.9 uL > channel 6: Plate_1, C8, 65.61 uL > channel 7: Plate_1, A7, 68.32 uL > channel 8: Plate_1, G7, 71.03 uL
+2025-09-16 12:05:33> USER : Trace - complete; 0[01,00,00,0,52.1,Plate_1,E9[02,00,00,0,54.8,Plate_1,B12[03,00,00,0,57.5,Plate_1,E11[04,00,00,0,60.2,Plate_1,F11[05,00,00,0,62.9,Plate_1,C10[06,00,00,0,65.6,Plate_1,C8[07,00,00,0,68.3,Plate_1,A7[08,00,00,0,71.0,Plate_1,G7
+2025-09-16 12:05:33> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - start;
+2025-09-16 12:05:33> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - complete;  > channel 1: Waste, 1 > channel 2: Waste, 3 > channel 3: Waste, 5 > channel 4: Waste, 7 > channel 5: Waste, 10 > channel 6: Waste, 12 > channel 7: Waste, 14 > channel 8: Waste, 16
+2025-09-16 12:05:33> TRACELEVEL : Trace_06 - complete; Step Name: Transfer 300uL volume batch. Liquid Class: StandardVolumeFilter_Water_DispenseSurface. Channel Pattern11111111
+2025-09-16 12:05:33> TRACELEVEL : TraceArrayHorizontally - complete; Pipette Volume [1]: 73.74, [2]: 76.45, [3]: 79.16, [4]: 81.87, [5]: 84.58, [6]: 87.29, [7]: 90.0, [8]: 92.71
+2025-09-16 12:05:33> TRACELEVEL : Trace_08 - complete; Aspiration - SequenceCounting: 1. Aspiration - AspirationMode: 0. Aspiration - cLLD: 4. Aspiration - Submerge: 2
+2025-09-16 12:05:33> TRACELEVEL : Trace_08 - complete; Aspiration - RetractDistance: 3. Aspiration - LiquidFollowing: 1. Aspiration - MixingCycles: 0. Aspiration - MixPosition: 0
+2025-09-16 12:05:33> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:33> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:33> TRACELEVEL : Trace_08 - complete; Dispense - SequenceCounting: 1. Dispense - cLLD: 4. Dispense - Submerge: 2
+2025-09-16 12:05:33> TRACELEVEL : Trace_08 - complete; Dispense - RetractDistance: 3. Dispense - LiquidFollowing: 1. Dispense - MixingCycles: 0. Dispense - MixPosition: 0
+2025-09-16 12:05:33> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:33> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0, [7]: 0, [8]: 0
+2025-09-16 12:05:33> TRACELEVEL : TraceArrayHorizontally - complete; arrChannelPattern [1]: 1, [2]: 1, [3]: 1, [4]: 1, [5]: 1, [6]: 1, [7]: 1, [8]: 1
+2025-09-16 12:05:33> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - start;
+2025-09-16 12:05:34> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - complete;  > channel 1: Tip300F_01, 9 > channel 2: Tip300F_01, 10 > channel 3: Tip300F_01, 11 > channel 4: Tip300F_01, 12 > channel 5: Tip300F_01, 13 > channel 6: Tip300F_01, 14 > channel 7: Tip300F_01, 15 > channel 8: Tip300F_01, 16
+2025-09-16 12:05:34> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - start;
+2025-09-16 12:05:34> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - complete;  > channel 1: Plate_6, C1, 73.74 uL > channel 2: Plate_6, C3, 76.45 uL > channel 3: Plate_6, H6, 79.16 uL > channel 4: Plate_6, D5, 81.87 uL > channel 5: Plate_6, D1, 84.58 uL > channel 6: Plate_6, C5, 87.29 uL > channel 7: Plate_6, A6, 90 uL > channel 8: Plate_6, F2, 92.71 uL
+2025-09-16 12:05:34> USER : Trace - complete; 0[01,00,00,0,73.7,Plate_6,C1[02,00,00,0,76.5,Plate_6,C3[03,00,00,0,79.2,Plate_6,H6[04,00,00,0,81.9,Plate_6,D5[05,00,00,0,84.6,Plate_6,D1[06,00,00,0,87.3,Plate_6,C5[07,00,00,0,90.0,Plate_6,A6[08,00,00,0,92.7,Plate_6,F2
+2025-09-16 12:05:34> Microlab® STAR : 1000ul Channel Dispense (Single Step) - start;
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Dispense (Single Step) - complete;  > channel 1: Plate_1, C7, 73.74 uL > channel 2: Plate_1, C9, 76.45 uL > channel 3: Plate_1, H12, 79.16 uL > channel 4: Plate_1, D11, 81.87 uL > channel 5: Plate_1, D7, 84.58 uL > channel 6: Plate_1, C11, 87.29 uL > channel 7: Plate_1, A12, 90 uL > channel 8: Plate_1, F8, 92.71 uL
+2025-09-16 12:05:35> USER : Trace - complete; 0[01,00,00,0,73.7,Plate_1,C7[02,00,00,0,76.5,Plate_1,C9[03,00,00,0,79.2,Plate_1,H12[04,00,00,0,81.9,Plate_1,D11[05,00,00,0,84.6,Plate_1,D7[06,00,00,0,87.3,Plate_1,C11[07,00,00,0,90.0,Plate_1,A12[08,00,00,0,92.7,Plate_1,F8
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - start;
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - complete;  > channel 1: Waste, 1 > channel 2: Waste, 3 > channel 3: Waste, 5 > channel 4: Waste, 7 > channel 5: Waste, 10 > channel 6: Waste, 12 > channel 7: Waste, 14 > channel 8: Waste, 16
+2025-09-16 12:05:35> TRACELEVEL : Trace_06 - complete; Step Name: Transfer 300uL volume batch. Liquid Class: StandardVolumeFilter_Water_DispenseSurface. Channel Pattern11111100
+2025-09-16 12:05:35> TRACELEVEL : TraceArrayHorizontally - complete; Pipette Volume [1]: 95.42, [2]: 98.13, [3]: 100.84, [4]: 103.55, [5]: 106.26, [6]: 108.97
+2025-09-16 12:05:35> TRACELEVEL : Trace_08 - complete; Aspiration - SequenceCounting: 1. Aspiration - AspirationMode: 0. Aspiration - cLLD: 4. Aspiration - Submerge: 2
+2025-09-16 12:05:35> TRACELEVEL : Trace_08 - complete; Aspiration - RetractDistance: 3. Aspiration - LiquidFollowing: 1. Aspiration - MixingCycles: 0. Aspiration - MixPosition: 0
+2025-09-16 12:05:35> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0
+2025-09-16 12:05:35> TRACELEVEL : TraceArrayHorizontally - complete; Aspiration Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0
+2025-09-16 12:05:35> TRACELEVEL : Trace_08 - complete; Dispense - SequenceCounting: 1. Dispense - cLLD: 4. Dispense - Submerge: 2
+2025-09-16 12:05:35> TRACELEVEL : Trace_08 - complete; Dispense - RetractDistance: 3. Dispense - LiquidFollowing: 1. Dispense - MixingCycles: 0. Dispense - MixPosition: 0
+2025-09-16 12:05:35> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Mixing Volume [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0
+2025-09-16 12:05:35> TRACELEVEL : TraceArrayHorizontally - complete; Dispense Fix Height [1]: 0, [2]: 0, [3]: 0, [4]: 0, [5]: 0, [6]: 0
+2025-09-16 12:05:35> TRACELEVEL : TraceArrayHorizontally - complete; arrChannelPattern [1]: 1, [2]: 1, [3]: 1, [4]: 1, [5]: 1, [6]: 1, [7]: 0, [8]: 0
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - start;
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Tip Pick Up (Single Step) - complete;  > channel 1: Tip300F_01, 17 > channel 2: Tip300F_01, 18 > channel 3: Tip300F_01, 19 > channel 4: Tip300F_01, 20 > channel 5: Tip300F_01, 21 > channel 6: Tip300F_01, 22
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:35> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - start;
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Aspirate (Single Step) - complete;  > channel 1: Plate_6, E2, 95.42 uL > channel 2: Plate_6, D4, 98.13 uL > channel 3: Plate_6, A5, 100.84 uL > channel 4: Plate_6, F6, 103.55 uL > channel 5: Plate_6, G3, 106.26 uL > channel 6: Plate_6, E1, 108.97 uL
+2025-09-16 12:05:36> USER : Trace - complete; 0[01,00,00,0,95.4,Plate_6,E2[02,00,00,0,98.1,Plate_6,D4[03,00,00,0,100.8,Plate_6,A5[04,00,00,0,103.6,Plate_6,F6[05,00,00,0,106.3,Plate_6,G3[06,00,00,0,109.0,Plate_6,E1[07,00,00,0,,,[08,00,00,0,,,
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_Volume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_MixVolume' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - progress; WARNING: The used array index '6' from array 'io_arr_FixHeight' is out of bound. Data from the last available array element (index '5') are used instead; liquid volume will allways be set to '0'.
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - start;
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Dispense (Single Step) - complete;  > channel 1: Plate_1, E8, 95.42 uL > channel 2: Plate_1, D10, 98.13 uL > channel 3: Plate_1, A11, 100.84 uL > channel 4: Plate_1, F12, 103.55 uL > channel 5: Plate_1, G9, 106.26 uL > channel 6: Plate_1, E7, 108.97 uL
+2025-09-16 12:05:36> USER : Trace - complete; 0[01,00,00,0,95.4,Plate_1,E8[02,00,00,0,98.1,Plate_1,D10[03,00,00,0,100.8,Plate_1,A11[04,00,00,0,103.6,Plate_1,F12[05,00,00,0,106.3,Plate_1,G9[06,00,00,0,109.0,Plate_1,E7[07,00,00,0,,,[08,00,00,0,,,
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - start;
+2025-09-16 12:05:36> Microlab® STAR : 1000ul Channel Tip Eject (Single Step) - complete;  > channel 1: Waste, 1 > channel 2: Waste, 3 > channel 3: Waste, 5 > channel 4: Waste, 7 > channel 5: Waste, 10 > channel 6: Waste, 12
+2025-09-16 12:05:36> SYSTEM : Execute method - complete; 
+2025-09-16 12:05:36> SYSTEM : End method - start; 
+2025-09-16 12:05:36> Microlab® STAR : End method command - start;
+2025-09-16 12:05:36> Microlab® STAR : Clean up instrument - progress; Move up 1000ul channels
+2025-09-16 12:05:36> Microlab® STAR : Clean up instrument - progress; Move down auto load Y drive
+2025-09-16 12:05:36> Microlab® STAR : Clean up instrument - progress; Spreading channels
+2025-09-16 12:05:36> Microlab® STAR : Clean up instrument - progress; Switch off loading lights
+2025-09-16 12:05:37> Microlab® STAR : End method command - complete;
+2025-09-16 12:05:37> SYSTEM : End method - complete; 
+2025-09-16 12:05:39> SYSTEM : File checksum - written; $$author=Chu$$valid=0$$time=2025-09-16 12:05$$checksum=d2117457$$length=132$$

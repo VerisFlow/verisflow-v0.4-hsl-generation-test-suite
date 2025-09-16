@@ -1,0 +1,105 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function FindChar(variable i_searchString, variable i_charToFind, variable i_startIndex, variable &o_foundIndex) void;
+private function ParseWorklistLine(variable i_line, variable &o_sLabware, variable &o_sPosition, variable &o_tLabware, variable &o_tPosition, variable &o_volume) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here, but _ExitLibrary() must not be called.
+}
+
+/**
+ * @brief Finds the first occurrence of a character in a string after a specified start index.
+ * @param i_searchString The string to search within.
+ * @param i_charToFind The character to find.
+ * @param i_startIndex The index to start the search from.
+ * @param o_foundIndex The index where the character was found, or -1 if not found.
+ */
+private function FindChar(variable i_searchString, variable i_charToFind, variable i_startIndex, variable &o_foundIndex) void {
+    private variable l_stringLength;
+    private variable l_currentCharAscii;
+    private variable l_charToFindAscii;
+
+    l_stringLength = StrGetLength(i_searchString);
+    l_charToFindAscii = StrStrToAscii(i_charToFind);
+    o_foundIndex = -1; // Initialize to -1 (not found)
+
+    // Loop through the string starting from i_startIndex
+    for (private variable l_idx = i_startIndex; l_idx < l_stringLength; l_idx++) {
+        l_currentCharAscii = StrStrToAscii(StrMid(i_searchString, l_idx, 1));
+        if (l_currentCharAscii == l_charToFindAscii) {
+            o_foundIndex = l_idx;
+            // Exit loop if found
+            l_idx = l_stringLength; 
+        }
+    }
+}
+
+/**
+ * @brief Parses a single line from the worklist string into its components.
+ * @param i_line The worklist line string to parse.
+ * @param o_sLabware Output: Source labware ID.
+ * @param o_sPosition Output: Source position ID.
+ * @param o_tLabware Output: Target labware ID.
+ * @param o_tPosition Output: Target position ID.
+ * @param o_volume Output: Volume to transfer.
+ */
+private function ParseWorklistLine(variable i_line,
+                                   variable &o_sLabware,
+                                   variable &o_sPosition,
+                                   variable &o_tLabware,
+                                   variable &o_tPosition,
+                                   variable &o_volume) void {
+    private variable l_currentPos;
+    private variable l_commaPos;
+    private variable l_lineLength;
+
+    // Initialize outputs
+    o_sLabware = "";
+    o_sPosition = "";
+    o_tLabware = "";
+    o_tPosition = "";
+    o_volume = 0;
+
+    l_lineLength = StrGetLength(i_line);
+    l_currentPos = 0;
+
+    // Extract SLabwareId
+    FindChar(i_line, ",", l_currentPos, l_commaPos);
+    if (l_commaPos != -1) {
+        o_sLabware = StrMid(i_line, l_currentPos, l_commaPos - l_currentPos);
+        l_currentPos = l_commaPos + 1;
+    }
+
+    // Extract SPositionId
+    FindChar(i_line, ",", l_currentPos, l_commaPos);
+    if (l_commaPos != -1) {
+        o_sPosition = StrMid(i_line, l_currentPos, l_commaPos - l_currentPos);
+        l_currentPos = l_commaPos + 1;
+    }
+
+    // Extract TLabwareId
+    FindChar(i_line, ",", l_currentPos, l_commaPos);
+    if (l_commaPos != -1) {
+        o_tLabware = StrMid(i_line, l_currentPos, l_commaPos - l_currentPos);
+        l_currentPos = l_commaPos + 1;
+    }
+
+    // Extract TPositionId
+    FindChar(i_line, ",", l_currentPos, l_commaPos);
+    if (l_commaPos != -1) {
+        o_tPosition = StrMid(i_line, l_currentPos, l_commaPos - l_currentPos);
+        l_currentPos = l_commaPos + 1;
+    }
+
+    // Extract Volume (remaining part of the line)
+    o_volume = StrMid(i_line, l_currentPos, l_lineLength - l_currentPos);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:12$$checksum=00000000$$length=3948$$

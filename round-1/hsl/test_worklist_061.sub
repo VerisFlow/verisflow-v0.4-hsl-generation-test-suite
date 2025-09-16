@@ -1,0 +1,146 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function PerformSingleTransfer(
+    variable i_SourceLabwareId,
+    variable i_SourcePositionId,
+    variable i_TargetLabwareId,
+    variable i_TargetPositionId,
+    variable i_Volume
+) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // NOTE: _ExitLibrary() must NOT be called here.
+}
+
+/**
+ * @brief Performs a single liquid transfer based on provided parameters,
+ *        dynamically selecting tip size and liquid class.
+ * @param i_SourceLabwareId The ID of the source labware.
+ * @param i_SourcePositionId The position in the source labware (e.g., "A1").
+ * @param i_TargetLabwareId The ID of the target labware.
+ * @param i_TargetPositionId The position in the target labware (e.g., "B2").
+ * @param i_Volume The volume to transfer in microliters.
+ */
+private function PerformSingleTransfer(
+    variable i_SourceLabwareId,
+    variable i_SourcePositionId,
+    variable i_TargetLabwareId,
+    variable i_TargetPositionId,
+    variable i_Volume
+) void {
+    // Local private variable declarations for the subroutine
+    private sequence l_seqSource;
+    private sequence l_seqTarget;
+    private sequence l_seqTips;
+    private variable l_LiquidClass;
+    private variable l_arr_VolumeForRun[];
+    private variable l_arr_SingleSourceLabwareId[];
+    private variable l_arr_SingleSourcePositionId[];
+    private variable l_arr_SingleTargetLabwareId[];
+    private variable l_arr_SingleTargetPositionId[];
+
+    // Pipetting parameter arrays - must be initialized and sized
+    private variable l_asp_arrFixHeight[];
+    private variable l_asp_arrMixVolume[];
+    private variable l_dis_arrFixHeight[];
+    private variable l_dis_arrMixVolume[];
+
+    // Set size and pad pipetting parameter arrays
+    l_asp_arrFixHeight.SetSize(0);
+    l_asp_arrFixHeight.AddAsLast(0); // Pad with default 0
+    l_asp_arrMixVolume.SetSize(0);
+    l_asp_arrMixVolume.AddAsLast(0); // Pad with default 0
+    l_dis_arrFixHeight.SetSize(0);
+    l_dis_arrFixHeight.AddAsLast(0); // Pad with default 0
+    l_dis_arrMixVolume.SetSize(0);
+    l_dis_arrMixVolume.AddAsLast(0); // Pad with default 0
+
+    // Initialize the volume array for the Run command
+    l_arr_VolumeForRun.SetSize(0);
+    l_arr_VolumeForRun.AddAsLast(i_Volume);
+
+    // Determine tip sequence and liquid class based on volume
+    if (i_Volume <= 10) {
+        l_seqTips = ML_STAR.seqTips10F;
+        l_LiquidClass = "LowVolumeFilter_Water_DispenseSurface";
+    } else if (i_Volume <= 50) {
+        l_seqTips = ML_STAR.seqTips50F;
+        l_LiquidClass = "Tip_50ulFilter_Water_DispenseSurface_Empty";
+    } else if (i_Volume <= 300) {
+        l_seqTips = ML_STAR.seqTips300F;
+        l_LiquidClass = "StandardVolumeFilter_Water_DispenseSurface";
+    } else if (i_Volume <= 1000) {
+        l_seqTips = ML_STAR.seqTips1000F;
+        l_LiquidClass = "HighVolumeFilter_Water_DispenseSurface";
+    } else {
+        // Default to 300uL tips for volumes outside specified ranges
+        // or handle as an error condition
+        Trace("Warning: Volume ", StrIStr(i_Volume), " uL is outside defined tip ranges. Using 300uL tips as default.");
+        l_seqTips = ML_STAR.seqTips300F;
+        l_LiquidClass = "StandardVolumeFilter_Water_DispenseSurface";
+    }
+
+    // Set aspiration parameters
+    Task_Pipettor1000_20::SetAspirationParameter(
+        4,                  // asp_cLLD: Low sensitivity
+        1.0,                // asp_Submerge: 1.0 mm
+        l_asp_arrFixHeight, // asp_arrFixHeight (padded)
+        1.0,                // asp_RetractDistance: 1.0 mm
+        1,                  // asp_LiquidFollowing: On
+        0,                  // asp_MixingCycles: 0 (no pre-mix)
+        0,                  // asp_MixPosition: N/A
+        l_asp_arrMixVolume, // asp_arrMixVolume (padded)
+        0                   // asp_AspirationMode: Standard Aspiration
+    );
+
+    // Set dispense parameters
+    Task_Pipettor1000_20::SetDispenseParameter(
+        4,                  // dis_cLLD: Low sensitivity
+        1.0,                // dis_Submerge: 1.0 mm
+        l_dis_arrFixHeight, // dis_arrFixHeight (padded)
+        1.0,                // dis_RetractDistance: 1.0 mm
+        1,                  // dis_LiquidFollowing: On
+        0,                  // dis_MixingCycles: 0 (no post-mix)
+        0,                  // dis_MixPosition: N/A
+        l_dis_arrMixVolume  // dis_arrMixVolume (padded)
+    );
+
+    // Prepare single-entry arrays for sequence creation
+    l_arr_SingleSourceLabwareId.SetSize(0);
+    l_arr_SingleSourceLabwareId.AddAsLast(i_SourceLabwareId);
+    l_arr_SingleSourcePositionId.SetSize(0);
+    l_arr_SingleSourcePositionId.AddAsLast(i_SourcePositionId);
+
+    l_arr_SingleTargetLabwareId.SetSize(0);
+    l_arr_SingleTargetLabwareId.AddAsLast(i_TargetLabwareId);
+    l_arr_SingleTargetPositionId.SetSize(0);
+    l_arr_SingleTargetPositionId.AddAsLast(i_TargetPositionId);
+
+    // Create source and target sequences
+    Task_Sequence::Create(l_seqSource, l_arr_SingleSourceLabwareId, l_arr_SingleSourcePositionId);
+    Task_Sequence::Create(l_seqTarget, l_arr_SingleTargetLabwareId, l_arr_SingleTargetPositionId);
+
+    // Execute the pipetting task for a single transfer
+    Task_Pipettor1000_20::Run(
+        ML_STAR,
+        l_seqSource,
+        l_seqTarget,
+        l_seqTips,
+        ML_STAR.Waste08,    // Designated waste sequence
+        l_arr_VolumeForRun, // Array containing the single transfer volume
+        "00000001",         // ChannelPattern: Use only the first channel for single transfer
+        l_LiquidClass,
+        StrConcat2("Transfer ", StrConcat2(i_Volume, " uL")), // Log Label
+        0                   // ReuseTips: 0 (get new tips)
+    );
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:18$$checksum=00000000$$length=5998$$

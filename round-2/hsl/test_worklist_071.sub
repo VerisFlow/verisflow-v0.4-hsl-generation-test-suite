@@ -1,0 +1,67 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function FilterTransfersByVolume(variable i_minVol, variable i_maxVol, variable & i_arrMasterVol[], variable & i_arrMasterSLabware[], variable & i_arrMasterSPos[], variable & i_arrMasterTLabware[], variable & i_arrMasterTPos[], variable & o_arrFilteredVol[], variable & o_arrFilteredSLabware[], variable & o_arrFilteredSPos[], variable & o_arrFilteredTLabware[], variable & o_arrFilteredTPos[]) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Filters a master list of transfers by a specified volume range.
+ * @param i_minVol The minimum volume (exclusive).
+ * @param i_maxVol The maximum volume (inclusive).
+ * @param i_arrMasterVol[] Input array of all volumes.
+ * @param i_arrMasterSLabware[] Input array of all source labware IDs.
+ * @param i_arrMasterSPos[] Input array of all source position IDs.
+ * @param i_arrMasterTLabware[] Input array of all target labware IDs.
+ * @param i_arrMasterTPos[] Input array of all target position IDs.
+ * @param o_arrFilteredVol[] Output array for filtered volumes.
+ * @param o_arrFilteredSLabware[] Output array for filtered source labware IDs.
+ * @param o_arrFilteredSPos[] Output array for filtered source position IDs.
+ * @param o_arrFilteredTLabware[] Output array for filtered target labware IDs.
+ * @param o_arrFilteredTPos[] Output array for filtered target position IDs.
+ */
+private function FilterTransfersByVolume(variable i_minVol, variable i_maxVol, 
+    variable & i_arrMasterVol[], variable & i_arrMasterSLabware[], variable & i_arrMasterSPos[], 
+    variable & i_arrMasterTLabware[], variable & i_arrMasterTPos[], 
+    variable & o_arrFilteredVol[], variable & o_arrFilteredSLabware[], variable & o_arrFilteredSPos[], 
+    variable & o_arrFilteredTLabware[], variable & o_arrFilteredTPos[]) void {
+
+    // Declare local variables at the top of the function
+    private variable l_i;
+    private variable l_size;
+    private variable l_currentVolume;
+
+    // Clear output arrays before populating (Rule 23)
+    o_arrFilteredVol.SetSize(0);
+    o_arrFilteredSLabware.SetSize(0);
+    o_arrFilteredSPos.SetSize(0);
+    o_arrFilteredTLabware.SetSize(0);
+    o_arrFilteredTPos.SetSize(0);
+
+    l_size = i_arrMasterVol.GetSize();
+    // Loop through the master arrays to filter by volume
+    for (l_i = 0; l_i < l_size; l_i++) {
+        l_currentVolume = i_arrMasterVol.GetAt(l_i);
+        // Use nested if statements for logical AND (Rule 11)
+        if (l_currentVolume > i_minVol) {
+            if (l_currentVolume <= i_maxVol) {
+                // Add matching transfers to the filtered output arrays
+                o_arrFilteredVol.AddAsLast(l_currentVolume);
+                o_arrFilteredSLabware.AddAsLast(i_arrMasterSLabware.GetAt(l_i));
+                o_arrFilteredSPos.AddAsLast(i_arrMasterSPos.GetAt(l_i));
+                o_arrFilteredTLabware.AddAsLast(i_arrMasterTLabware.GetAt(l_i));
+                o_arrFilteredTPos.AddAsLast(i_arrMasterTPos.GetAt(l_i));
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:51$$checksum=00000000$$length=3321$$

@@ -1,0 +1,135 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+function OnAbort() void;
+private function PopulatePipetteBatch(
+    variable i_startIndex,
+    variable i_totalTransfersInGroup,
+    variable & i_arr_SourceLabwareId_Group[],
+    variable & i_arr_SourcePositionId_Group[],
+    variable & i_arr_TargetLabwareId_Group[],
+    variable & i_arr_TargetPositionId_Group[],
+    variable & i_arr_Volume_Group[],
+    variable & o_arr_SourceLabwareId_Batch[],
+    variable & o_arr_SourcePositionId_Batch[],
+    variable & o_arr_TargetLabwareId_Batch[],
+    variable & o_arr_TargetPositionId_Batch[],
+    variable & o_arr_Volume_Batch[],
+    variable & o_arr_aspFixHeight_Batch[],
+    variable & o_arr_aspMixVolume_Batch[],
+    variable & o_arr_disFixHeight_Batch[],
+    variable & o_arr_disMixVolume_Batch[]
+) variable;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // Cleanup of resources if necessary.
+}
+
+/**
+ * @brief Populates batch-specific arrays for pipetting operations.
+ * This subroutine extracts up to 8 transfers from a larger group of transfers
+ * and prepares them for a single multichannel pipetting step. It also pads
+ * the aspiration/dispense parameter arrays with default values (0).
+ * @param i_startIndex The starting index within the main group array for the current batch.
+ * @param i_totalTransfersInGroup The total number of transfers in the current volume group.
+ * @param i_arr_SourceLabwareId_Group[] The full array of source labware IDs for the group.
+ * @param i_arr_SourcePositionId_Group[] The full array of source position IDs for the group.
+ * @param i_arr_TargetLabwareId_Group[] The full array of target labware IDs for the group.
+ * @param i_arr_TargetPositionId_Group[] The full array of target position IDs for the group.
+ * @param i_arr_Volume_Group[] The full array of volumes for the group.
+ * @param o_arr_SourceLabwareId_Batch[] Output array for source labware IDs for the current batch.
+ * @param o_arr_SourcePositionId_Batch[] Output array for source position IDs for the current batch.
+ * @param o_arr_TargetLabwareId_Batch[] Output array for target labware IDs for the current batch.
+ * @param o_arr_TargetPositionId_Batch[] Output array for target position IDs for the current batch.
+ * @param o_arr_Volume_Batch[] Output array for volumes for the current batch.
+ * @param o_arr_aspFixHeight_Batch[] Output array for aspiration fixed heights (padded with 0).
+ * @param o_arr_aspMixVolume_Batch[] Output array for aspiration mix volumes (padded with 0).
+ * @param o_arr_disFixHeight_Batch[] Output array for dispense fixed heights (padded with 0).
+ * @param o_arr_disMixVolume_Batch[] Output array for dispense mix volumes (padded with 0).
+ * @return The actual number of transfers included in the current batch.
+ */
+private function PopulatePipetteBatch(
+    variable i_startIndex,
+    variable i_totalTransfersInGroup,
+    variable & i_arr_SourceLabwareId_Group[],
+    variable & i_arr_SourcePositionId_Group[],
+    variable & i_arr_TargetLabwareId_Group[],
+    variable & i_arr_TargetPositionId_Group[],
+    variable & i_arr_Volume_Group[],
+    variable & o_arr_SourceLabwareId_Batch[],
+    variable & o_arr_SourcePositionId_Batch[],
+    variable & o_arr_TargetLabwareId_Batch[],
+    variable & o_arr_TargetPositionId_Batch[],
+    variable & o_arr_Volume_Batch[],
+    variable & o_arr_aspFixHeight_Batch[],
+    variable & o_arr_aspMixVolume_Batch[],
+    variable & o_arr_disFixHeight_Batch[],
+    variable & o_arr_disMixVolume_Batch[]
+) variable {
+    // Local variables
+    private variable l_idx;
+    private variable l_actualBatchSize;
+    private variable l_endIndex;
+    private variable l_elementValue;
+
+    // Reset output arrays to ensure they are empty before populating
+    o_arr_SourceLabwareId_Batch.SetSize(0);
+    o_arr_SourcePositionId_Batch.SetSize(0);
+    o_arr_TargetLabwareId_Batch.SetSize(0);
+    o_arr_TargetPositionId_Batch.SetSize(0);
+    o_arr_Volume_Batch.SetSize(0);
+    o_arr_aspFixHeight_Batch.SetSize(0);
+    o_arr_aspMixVolume_Batch.SetSize(0);
+    o_arr_disFixHeight_Batch.SetSize(0);
+    o_arr_disMixVolume_Batch.SetSize(0);
+
+    // Determine the actual number of transfers for this batch (maximum 8)
+    l_actualBatchSize = 0;
+    l_endIndex = i_startIndex + 8;
+    if (l_endIndex > i_totalTransfersInGroup) {
+        l_endIndex = i_totalTransfersInGroup;
+    }
+
+    // Populate batch arrays from the main group arrays
+    for (l_idx = i_startIndex; l_idx < l_endIndex; l_idx++) {
+        // Add source labware ID
+        l_elementValue = i_arr_SourceLabwareId_Group.GetAt(l_idx);
+        o_arr_SourceLabwareId_Batch.AddAsLast(l_elementValue);
+
+        // Add source position ID
+        l_elementValue = i_arr_SourcePositionId_Group.GetAt(l_idx);
+        o_arr_SourcePositionId_Batch.AddAsLast(l_elementValue);
+
+        // Add target labware ID
+        l_elementValue = i_arr_TargetLabwareId_Group.GetAt(l_idx);
+        o_arr_TargetLabwareId_Batch.AddAsLast(l_elementValue);
+
+        // Add target position ID
+        l_elementValue = i_arr_TargetPositionId_Group.GetAt(l_idx);
+        o_arr_TargetPositionId_Batch.AddAsLast(l_elementValue);
+
+        // Add volume
+        l_elementValue = i_arr_Volume_Group.GetAt(l_idx);
+        o_arr_Volume_Batch.AddAsLast(l_elementValue);
+
+        // Populate aspiration/dispense parameter arrays with default padding (0 for unused features)
+        o_arr_aspFixHeight_Batch.AddAsLast(0);
+        o_arr_aspMixVolume_Batch.AddAsLast(0);
+        o_arr_disFixHeight_Batch.AddAsLast(0);
+        o_arr_disMixVolume_Batch.AddAsLast(0);
+
+        // Increment the count of transfers in the current batch
+        l_actualBatchSize = l_actualBatchSize + 1;
+    }
+
+    // Return the number of transfers in this specific batch
+    return (l_actualBatchSize);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:51$$checksum=00000000$$length=6025$$

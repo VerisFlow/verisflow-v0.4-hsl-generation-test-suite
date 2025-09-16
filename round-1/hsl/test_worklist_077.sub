@@ -1,0 +1,104 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function GroupWorklistByVolume(
+    variable & o_arr_SourceLabwareId_50uL[], variable & o_arr_SourcePositionId_50uL[],
+    variable & o_arr_TargetLabwareId_50uL[], variable & o_arr_TargetPositionId_50uL[],
+    variable & o_arr_Volume_50uL[],
+    variable & o_arr_SourceLabwareId_300uL[], variable & o_arr_SourcePositionId_300uL[],
+    variable & o_arr_TargetLabwareId_300uL[], variable & o_arr_TargetPositionId_300uL[],
+    variable & o_arr_Volume_300uL[],
+    variable & i_arr_RawSourceLabwareId[], variable & i_arr_RawSourcePositionId[],
+    variable & i_arr_RawTargetLabwareId[], variable & i_arr_RawTargetPositionId[],
+    variable & i_arr_RawVolume[]
+) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Groups raw worklist entries into volume-specific arrays.
+ * @param o_arr_SourceLabwareId_50uL Output array for 50uL source labware IDs.
+ * @param o_arr_SourcePositionId_50uL Output array for 50uL source position IDs.
+ * @param o_arr_TargetLabwareId_50uL Output array for 50uL target labware IDs.
+ * @param o_arr_TargetPositionId_50uL Output array for 50uL target position IDs.
+ * @param o_arr_Volume_50uL Output array for 50uL volumes.
+ * @param o_arr_SourceLabwareId_300uL Output array for 300uL source labware IDs.
+ * @param o_arr_SourcePositionId_300uL Output array for 300uL source position IDs.
+ * @param o_arr_TargetLabwareId_300uL Output array for 300uL target labware IDs.
+ * @param o_arr_TargetPositionId_300uL Output array for 300uL target position IDs.
+ * @param o_arr_Volume_300uL Output array for 300uL volumes.
+ * @param i_arr_RawSourceLabwareId Input array of raw source labware IDs.
+ * @param i_arr_RawSourcePositionId Input array of raw source position IDs.
+ * @param i_arr_RawTargetLabwareId Input array of raw target labware IDs.
+ * @param i_arr_RawTargetPositionId Input array of raw target position IDs.
+ * @param i_arr_RawVolume Input array of raw volumes.
+ */
+private function GroupWorklistByVolume(
+    variable & o_arr_SourceLabwareId_50uL[], variable & o_arr_SourcePositionId_50uL[],
+    variable & o_arr_TargetLabwareId_50uL[], variable & o_arr_TargetPositionId_50uL[],
+    variable & o_arr_Volume_50uL[],
+    variable & o_arr_SourceLabwareId_300uL[], variable & o_arr_SourcePositionId_300uL[],
+    variable & o_arr_TargetLabwareId_300uL[], variable & o_arr_TargetPositionId_300uL[],
+    variable & o_arr_Volume_300uL[],
+    variable & i_arr_RawSourceLabwareId[], variable & i_arr_RawSourcePositionId[],
+    variable & i_arr_RawTargetLabwareId[], variable & i_arr_RawTargetPositionId[],
+    variable & i_arr_RawVolume[]
+) void {
+    // Local variables
+    private variable l_idx;
+    private variable l_currentVolume;
+    private variable l_rawWorklistSize;
+
+    // Reset all output arrays to ensure they are empty before population
+    o_arr_SourceLabwareId_50uL.SetSize(0);
+    o_arr_SourcePositionId_50uL.SetSize(0);
+    o_arr_TargetLabwareId_50uL.SetSize(0);
+    o_arr_TargetPositionId_50uL.SetSize(0);
+    o_arr_Volume_50uL.SetSize(0);
+
+    o_arr_SourceLabwareId_300uL.SetSize(0);
+    o_arr_SourcePositionId_300uL.SetSize(0);
+    o_arr_TargetLabwareId_300uL.SetSize(0);
+    o_arr_TargetPositionId_300uL.SetSize(0);
+    o_arr_Volume_300uL.SetSize(0);
+
+    // Get the size of the raw worklist
+    l_rawWorklistSize = i_arr_RawVolume.GetSize();
+
+    // Iterate through the raw worklist and group by volume
+    for (l_idx = 0; l_idx < l_rawWorklistSize; l_idx++) {
+        l_currentVolume = i_arr_RawVolume.GetAt(l_idx);
+
+        // Group for 50 uL tips: (10, 50]
+        if (l_currentVolume > 10) {
+            if (l_currentVolume <= 50) {
+                o_arr_SourceLabwareId_50uL.AddAsLast(i_arr_RawSourceLabwareId.GetAt(l_idx));
+                o_arr_SourcePositionId_50uL.AddAsLast(i_arr_RawSourcePositionId.GetAt(l_idx));
+                o_arr_TargetLabwareId_50uL.AddAsLast(i_arr_RawTargetLabwareId.GetAt(l_idx));
+                o_arr_TargetPositionId_50uL.AddAsLast(i_arr_RawTargetPositionId.GetAt(l_idx));
+                o_arr_Volume_50uL.AddAsLast(l_currentVolume);
+            }
+        }
+
+        // Group for 300 uL tips: (50, 300]
+        if (l_currentVolume > 50) {
+            if (l_currentVolume <= 300) {
+                o_arr_SourceLabwareId_300uL.AddAsLast(i_arr_RawSourceLabwareId.GetAt(l_idx));
+                o_arr_SourcePositionId_300uL.AddAsLast(i_arr_RawSourcePositionId.GetAt(l_idx));
+                o_arr_TargetLabwareId_300uL.AddAsLast(i_arr_RawTargetLabwareId.GetAt(l_idx));
+                o_arr_TargetPositionId_300uL.AddAsLast(i_arr_RawTargetPositionId.GetAt(l_idx));
+                o_arr_Volume_300uL.AddAsLast(l_currentVolume);
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:38$$checksum=00000000$$length=5000$$

@@ -1,0 +1,57 @@
+// --- Submethod Forward Declarations ---
+private function FilterTransfersByVolume( variable i_minVolume, variable i_maxVolume, variable &i_arrMasterSourceLabwareId[], variable &i_arrMasterSourcePositionId[], variable &i_arrMasterTargetLabwareId[], variable &i_arrMasterTargetPositionId[], variable &i_arrMasterVolumes[], variable &o_arrFilteredSourceLabwareId[], variable &o_arrFilteredSourcePositionId[], variable &o_arrFilteredTargetLabwareId[], variable &o_arrFilteredTargetPositionId[], variable &o_arrFilteredVolumes[] ) void;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Filters liquid transfer data based on a specified volume range.
+ * @param i_minVolume The minimum volume for filtering (exclusive).
+ * @param i_maxVolume The maximum volume for filtering (inclusive).
+ * @param &i_arrMasterSourceLabwareId[] Master array of source labware IDs.
+ * @param &i_arrMasterSourcePositionId[] Master array of source position IDs.
+ * @param &i_arrMasterTargetLabwareId[] Master array of target labware IDs.
+ * @param &i_arrMasterTargetPositionId[] Master array of target position IDs.
+ * @param &i_arrMasterVolumes[] Master array of transfer volumes.
+ * @param &o_arrFilteredSourceLabwareId[] Output array for filtered source labware IDs.
+ * @param &o_arrFilteredSourcePositionId[] Output array for filtered source position IDs.
+ * @param &o_arrFilteredTargetLabwareId[] Output array for filtered target labware IDs.
+ * @param &o_arrFilteredTargetPositionId[] Output array for filtered target position IDs.
+ * @param &o_arrFilteredVolumes[] Output array for filtered volumes.
+ */
+private function FilterTransfersByVolume( variable i_minVolume, variable i_maxVolume, variable &i_arrMasterSourceLabwareId[], variable &i_arrMasterSourcePositionId[], variable &i_arrMasterTargetLabwareId[], variable &i_arrMasterTargetPositionId[], variable &i_arrMasterVolumes[], variable &o_arrFilteredSourceLabwareId[], variable &o_arrFilteredSourcePositionId[], variable &o_arrFilteredTargetLabwareId[], variable &o_arrFilteredTargetPositionId[], variable &o_arrFilteredVolumes[] ) void {
+    private variable l_i;
+    private variable l_currentVolume;
+
+    // Clear all output arrays before populating (Rule 23)
+    o_arrFilteredSourceLabwareId.SetSize(0);
+    o_arrFilteredSourcePositionId.SetSize(0);
+    o_arrFilteredTargetLabwareId.SetSize(0);
+    o_arrFilteredTargetPositionId.SetSize(0);
+    o_arrFilteredVolumes.SetSize(0);
+
+    // Loop through master arrays to filter transfers
+    for (l_i = 0; l_i < i_arrMasterVolumes.GetSize(); l_i++) {
+        l_currentVolume = i_arrMasterVolumes.GetAt(l_i);
+        
+        // Use nested if statements for logical AND (Rule 11)
+        if (l_currentVolume > i_minVolume) {
+            if (l_currentVolume <= i_maxVolume) {
+                // Add matching transfers to the output arrays
+                o_arrFilteredSourceLabwareId.AddAsLast(i_arrMasterSourceLabwareId.GetAt(l_i));
+                o_arrFilteredSourcePositionId.AddAsLast(i_arrMasterSourcePositionId.GetAt(l_i));
+                o_arrFilteredTargetLabwareId.AddAsLast(i_arrMasterTargetLabwareId.GetAt(l_i));
+                o_arrFilteredTargetPositionId.AddAsLast(i_arrMasterTargetPositionId.GetAt(l_i));
+                o_arrFilteredVolumes.AddAsLast(l_currentVolume);
+            }
+        }
+    }
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 15:57$$checksum=00000000$$length=3482$$

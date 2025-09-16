@@ -1,0 +1,35 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function l_GetChannelPattern(variable i_numActiveChannels) variable;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+}
+
+/**
+ * @brief Generates an 8-character channel pattern string based on the number of active channels.
+ * @param i_numActiveChannels The number of channels to activate (1-8).
+ * @return A string representing the channel pattern (e.g., "11111000" for 5 active channels).
+ */
+private function l_GetChannelPattern(variable i_numActiveChannels) variable {
+    private variable l_patternString;
+    private variable l_i;
+    l_patternString = "";
+    for (l_i = 0; l_i < 8; l_i++) {
+        if (l_i < i_numActiveChannels) {
+            l_patternString = StrConcat2(l_patternString, "1");
+        } else {
+            l_patternString = StrConcat2(l_patternString, "0");
+        }
+    }
+    return (l_patternString);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 08:54$$checksum=00000000$$length=1174$$

@@ -1,0 +1,16 @@
+// Note: This .sub file contains the definitions for the OnAbort handler.
+
+// --- Submethod Forward Declarations ---
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ * This function handles any necessary cleanup procedures.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here if specific cleanup is required.
+    // _ExitLibrary() calls are intentionally omitted here, as they should only be in main.
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:54$$checksum=00000000$$length=511$$

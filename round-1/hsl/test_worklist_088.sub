@@ -1,0 +1,51 @@
+// Note: This .sub file contains the declarations and definitions for OnAbort 
+// and other submethods required by the HSL method.
+
+// --- Submethod Forward Declarations ---
+private function ConstructChannelPattern(variable i_numChannels) variable;
+function OnAbort() void;
+
+// --- Submethod Definitions ---
+
+/**
+ * @brief Called when the method is aborted by the user or an error.
+ */
+function OnAbort() void {
+    // Abort handling logic can be added here.
+    // _ExitLibrary() calls are intentionally omitted here as per generation rules.
+}
+
+/**
+ * @brief Constructs an 8-character channel pattern string based on the number of active channels.
+ * @param i_numChannels The number of channels to activate (1-8).
+ * @return A string representing the 8-channel bitmask.
+ */
+private function ConstructChannelPattern(variable i_numChannels) variable {
+    private variable l_channelPattern;
+    
+    l_channelPattern = "";
+
+    if (i_numChannels == 1) {
+        l_channelPattern = "10000000";
+    } else if (i_numChannels == 2) {
+        l_channelPattern = "11000000";
+    } else if (i_numChannels == 3) {
+        l_channelPattern = "11100000";
+    } else if (i_numChannels == 4) {
+        l_channelPattern = "11110000";
+    } else if (i_numChannels == 5) {
+        l_channelPattern = "11111000";
+    } else if (i_numChannels == 6) {
+        l_channelPattern = "11111100";
+    } else if (i_numChannels == 7) {
+        l_channelPattern = "11111110";
+    } else if (i_numChannels == 8) {
+        l_channelPattern = "11111111";
+    } else {
+        // Default to no channels active or error case
+        l_channelPattern = "00000000";
+    }
+
+    return (l_channelPattern);
+}
+// $$author=VerisFlow$$valid=0$$time=2025-09-16 09:51$$checksum=00000000$$length=1670$$
