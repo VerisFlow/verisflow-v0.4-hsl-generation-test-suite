@@ -24,6 +24,7 @@ The results demonstrate a significant improvement in success rates after prompt 
 
 The test assets are organized as follows. The source worklists are located in the `generated_worklists` directory and were created using the `generate_worklists.py` script. The results for each test round are in their respective `round-1` and `round-2` directories, with generated code and simulation logs separated into `hsl` and `trace_log` subdirectories.
 
+```
 /
 ├── generated_worklists/      # Contains all 100 source worklist files (e.g., worklist_001.csv)
 ├── round-1/
@@ -34,6 +35,7 @@ The test assets are organized as follows. The source worklists are located in th
 │   └── trace_log/            # Contains trace logs from simulation in round 2
 ├── generate_worklists.py     # Python script used to generate the worklists
 └── README.md
+```
 
 ## How to Use This Dataset
 
